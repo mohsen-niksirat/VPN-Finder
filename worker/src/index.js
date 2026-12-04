@@ -15,83 +15,70 @@ const TUIC_PREFIX = 'tuic' + '://';
 
 const COMMUNITY_FEEDS = [
   {
-    name: 'FilterbreakerSub',
-    url: 'https://sub.seyedamirrezamohammadzadeh.workers.dev',
-    base64: true,
-    limit: 25,
-    headers: { 'User-Agent': 'v2rayNG/1.8.23' },
-  },
-  {
     name: 'XrayCollector-VLESS',
     url: 'https://raw.githubusercontent.com/justVisiting992/xray-Config-Collector/main/vless_iran.txt',
     base64: false,
-    limit: 30,
+    limit: 40,
+    verified: true,
   },
   {
     name: 'XrayCollector-HY2',
     url: 'https://raw.githubusercontent.com/justVisiting992/xray-Config-Collector/main/hy2_iran.txt',
     base64: false,
-    limit: 25,
+    limit: 30,
+    verified: true,
   },
   {
     name: 'XrayCollector-Trojan',
     url: 'https://raw.githubusercontent.com/justVisiting992/xray-Config-Collector/main/trojan_iran.txt',
     base64: false,
-    limit: 20,
+    limit: 25,
+    verified: true,
   },
   {
     name: 'XrayCollector-VMess',
     url: 'https://raw.githubusercontent.com/justVisiting992/xray-Config-Collector/main/vmess_iran.txt',
     base64: false,
-    limit: 15,
-  },
-  {
-    name: 'F0rc3Run',
-    url: 'https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/refs/heads/main/Best-Results/proxies.txt',
-    base64: false,
-    limit: 35,
-  },
-  {
-    name: 'mahdibland',
-    url: 'https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity',
-    base64: true,
-    limit: 25,
-  },
-  {
-    name: 'Au1rxx',
-    url: 'https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt',
-    base64: true,
-    limit: 30,
-  },
-  {
-    name: 'UCIran-X',
-    url: 'https://raw.githubusercontent.com/UCSubLink/UCIRANIR/refs/heads/main/output/X.txt',
-    base64: false,
-    limit: 35,
-  },
-  {
-    name: 'UCIran-IR',
-    url: 'https://raw.githubusercontent.com/UCIRANX/Vpn/refs/heads/main/Uciranir.txt',
-    base64: false,
-    limit: 45,
-  },
-  {
-    name: 'UCIran',
-    url: 'https://raw.githubusercontent.com/UCIRANX/Vpn/refs/heads/main/Uciran.txt',
-    base64: false,
     limit: 20,
+    verified: true,
   },
   {
     name: 'Radikal-Top100',
     url: 'https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt',
     base64: false,
     limit: 50,
+    verified: true,
   },
   {
     name: 'Radikal-Fast',
     url: 'https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/fast/configs.txt',
     base64: false,
     limit: 60,
+    verified: true,
+  },
+  {
+    name: 'F0rc3Run',
+    url: 'https://raw.githubusercontent.com/F0rc3Run/F0rc3Run/refs/heads/main/Best-Results/proxies.txt',
+    base64: false,
+    limit: 20,
+  },
+  {
+    name: 'mahdibland',
+    url: 'https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity',
+    base64: true,
+    limit: 15,
+  },
+  {
+    name: 'Au1rxx',
+    url: 'https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt',
+    base64: true,
+    limit: 15,
+  },
+  {
+    name: 'UCIran-X',
+    url: 'https://raw.githubusercontent.com/UCSubLink/UCIRANIR/refs/heads/main/output/X.txt',
+    base64: false,
+    limit: 20,
   },
 ];
 
@@ -139,6 +126,9 @@ function countryCodeToFlag(code) {
 }
 
 const NON_COUNTRY_CODES = new Set(['XX', 'WS', 'SS', 'IP', 'UP', 'OK', 'TX', 'RX', 'CF']);
+const BLOCKED_EXIT_COUNTRIES = new Set(['IR', 'CN', 'HK', 'RU', 'BY']);
+const PREFERRED_EXIT_COUNTRIES = new Set(['DE', 'NL', 'US', 'GB', 'FR', 'FI', 'SE', 'CH', 'CA', 'SG', 'JP']);
+const DUMMY_HOST_RE = /^(?:127\.|0\.0\.0\.0|localhost|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/i;
 
 function extractCountryFromText(text) {
   if (!text) return '';
@@ -187,6 +177,24 @@ function extractEndpointKey(uri) {
   if (!match) return null;
   const scheme = match[1].toLowerCase() === 'hy2' ? 'hysteria2' : match[1].toLowerCase();
   return `${scheme}:${match[2].toLowerCase()}:${match[3]}`;
+}
+
+function isUsableConfigUri(uri, cc, filterCc) {
+  if (!uri || uri.includes('00000000-0000-0000-0000-000000000000')) {
+    return false;
+  }
+  const dk = extractEndpointKey(uri);
+  if (!dk) return false;
+  const firstColon = dk.indexOf(':');
+  const lastColon = dk.lastIndexOf(':');
+  if (firstColon === -1 || lastColon <= firstColon) return false;
+  const host = dk.slice(firstColon + 1, lastColon);
+  if (!host || DUMMY_HOST_RE.test(host)) return false;
+  if (!filterCc && cc && BLOCKED_EXIT_COUNTRIES.has(cc)) return false;
+  if (uri.toLowerCase().includes('security=reality') && !/[?&]pbk=[^&#]+/i.test(uri)) {
+    return false;
+  }
+  return true;
 }
 
 function brandConfigUri(uri, countryCode, protocolLabel) {
@@ -242,7 +250,7 @@ async function fetchPvlConfigs(apiKey, filterCc) {
             const rawUri = cJson?.qr_payload || cJson?.config_url || cJson?.uri || null;
             if (!rawUri || typeof rawUri !== 'string' || rawUri.startsWith('v2rayng://')) continue;
             const cc = (srv.country_code || cJson?.country_code || filterCc || '').toUpperCase();
-            results.push({ uri: rawUri.trim(), cc, proto: proto.toUpperCase() });
+            results.push({ uri: rawUri.trim(), cc, proto: proto.toUpperCase(), verified: true });
             taken += 1;
           } catch {
             // skip individual timeout/error
@@ -296,7 +304,8 @@ async function fetchCommunityFeed(feed, filterCc) {
         }
       }
       if (filterCc && cc !== filterCc) continue;
-      out.push({ uri: line, cc, proto });
+      if (!isUsableConfigUri(line, cc, filterCc)) continue;
+      out.push({ uri: line, cc, proto, verified: Boolean(feed.verified) });
     }
     return out;
   } catch {
@@ -305,15 +314,19 @@ async function fetchCommunityFeed(feed, filterCc) {
 }
 
 const TLS_PORTS_RE = /:(?:443|8443|2053|2083|2087|2096)(?:[/?#]|$)/;
-function scoreIranUri(uri, filterIsp = '') {
+function scoreIranUri(uri, filterIsp = '', item = null) {
   const lower = uri.toLowerCase();
+  let bonus = 0;
+  if (item?.verified) bonus += 40;
+  if (item?.cc && PREFERRED_EXIT_COUNTRIES.has(item.cc)) bonus += 15;
+  if (lower.includes('fp=&') || lower.endsWith('fp=')) bonus -= 35;
+
+  let score = 0;
   if (lower.startsWith(HY2_PREFIX) || lower.startsWith(HY2_SHORT_PREFIX)) {
-    return filterIsp === 'mci' ? 145 : filterIsp === 'irancell' ? 125 : 120;
-  }
-  if (lower.startsWith(TUIC_PREFIX)) {
-    return filterIsp === 'mci' ? 130 : 105;
-  }
-  if (lower.startsWith(VLESS_PREFIX)) {
+    score = filterIsp === 'mci' ? 145 : filterIsp === 'irancell' ? 125 : 120;
+  } else if (lower.startsWith(TUIC_PREFIX)) {
+    score = filterIsp === 'mci' ? 130 : 105;
+  } else if (lower.startsWith(VLESS_PREFIX)) {
     let s = 40;
     if (lower.includes('security=reality')) s += filterIsp === 'mci' ? 95 : 80;
     else if (lower.includes('security=tls')) s += 45;
@@ -324,28 +337,27 @@ function scoreIranUri(uri, filterIsp = '') {
     }
     if (TLS_PORTS_RE.test(lower)) s += 20;
     if (lower.includes('security=none')) s -= 45;
-    return s;
-  }
-  if (lower.startsWith(TROJAN_PREFIX)) {
+    score = s;
+  } else if (lower.startsWith(TROJAN_PREFIX)) {
     let s = filterIsp === 'tci' ? 80 : 60;
     if (/(?:type=ws|type=grpc)/.test(lower)) s += 25;
     if (TLS_PORTS_RE.test(lower)) s += 15;
-    return s;
-  }
-  if (lower.startsWith(VMESS_PREFIX)) {
+    score = s;
+  } else if (lower.startsWith(VMESS_PREFIX)) {
     try {
       const json = JSON.parse(fromBase64Utf8(uri.slice(VMESS_PREFIX.length)));
       let s = 30;
       if (json?.tls === 'tls') s += 35;
       if (json?.net === 'ws' || json?.net === 'grpc') s += filterIsp === 'irancell' ? 40 : 25;
       if ([443, 8443, 2053, 2083, 2087, 2096].includes(Number(json?.port))) s += 15;
-      return s;
+      score = s;
     } catch {
-      return 10;
+      score = 10;
     }
+  } else if (lower.startsWith(SS_PREFIX)) {
+    score = 20;
   }
-  if (lower.startsWith(SS_PREFIX)) return 20;
-  return 0;
+  return score + bonus;
 }
 
 export default {
@@ -438,7 +450,7 @@ export default {
         }
         return Response.json({ total, countries }, { headers: { 'Cache-Control': 'no-store' } });
       }
-      filtered.sort((a, b) => scoreIranUri(b.uri) - scoreIranUri(a.uri));
+      filtered.sort((a, b) => scoreIranUri(b.uri, '', b) - scoreIranUri(a.uri, '', a));
       const seenPool = new Set();
       const servers = [];
       for (const item of filtered) {
@@ -488,12 +500,13 @@ export default {
       combined.push(...batch);
     }
 
-    combined.sort((a, b) => scoreIranUri(b.uri, filterIsp) - scoreIranUri(a.uri, filterIsp));
+    combined.sort((a, b) => scoreIranUri(b.uri, filterIsp, b) - scoreIranUri(a.uri, filterIsp, a));
 
     const seen = new Set();
     const finalUris = [];
     for (const item of combined) {
       if (finalUris.length >= MAX_TOTAL) break;
+      if (!isUsableConfigUri(item.uri, item.cc, filterCc)) continue;
       const dedupKey = extractEndpointKey(item.uri);
       if (!dedupKey || seen.has(dedupKey)) continue;
       const branded = brandConfigUri(item.uri, item.cc, item.proto);
