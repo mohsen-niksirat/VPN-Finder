@@ -47,13 +47,13 @@ async function runTextAndBotFatherChecks() {
 
   assert.deepEqual(
     texts.COMMANDS_EN.map(c => c.command),
-    ['start', 'app', 'help'],
-    'Only start, app, help commands allowed'
+    ['start', 'get', 'sub', 'proxy', 'app', 'settings', 'menu', 'help'],
+    'Expected BotFather command list in EN'
   );
   assert.deepEqual(
     texts.COMMANDS_FA.map(c => c.command),
-    ['start', 'app', 'help'],
-    'Only start, app, help commands allowed in FA'
+    ['start', 'get', 'sub', 'proxy', 'app', 'settings', 'menu', 'help'],
+    'Expected BotFather command list in FA'
   );
 
   // Verify no em dash (R-02) in bot texts
