@@ -8,3 +8,5 @@ serverless/dist/
 .DS_Store
 
 worker/.wrangler/
+*.thrbackup
+*.rwlbackup

@@ -1,0 +1,45 @@
+name: Build Verified Pools
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Xray-core
+        run: |
+          curl -sSL -o /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
+          unzip -o /tmp/xray.zip xray -d /usr/local/bin
+          chmod +x /usr/local/bin/xray
+          xray version
+
+      - name: Build and live-test proxy pools
+        run: node scripts/build-verified-pools.mjs
+
+      - name: Run security grep gate
+        run: npm run grep-gate
+
+      - name: Commit and push verified pools
+        run: |
+          git add data/pools/
+          if git diff --cached --quiet; then
+            echo "No pool changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(pools): update live-tested AI & Web pools"
+          git pull --rebase origin main || true
+          git push origin main

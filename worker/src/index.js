@@ -128,6 +128,8 @@ function countryCodeToFlag(code) {
 const NON_COUNTRY_CODES = new Set(['XX', 'WS', 'SS', 'IP', 'UP', 'OK', 'TX', 'RX', 'CF']);
 const BLOCKED_EXIT_COUNTRIES = new Set(['IR', 'CN', 'HK', 'RU', 'BY']);
 const PREFERRED_EXIT_COUNTRIES = new Set(['DE', 'NL', 'US', 'GB', 'FR', 'FI', 'SE', 'CH', 'CA', 'SG', 'JP']);
+const CALL_COUNTRIES = new Set(['DE', 'NL', 'FI', 'FR', 'CH', 'GB', 'SE', 'TR', 'AE']);
+const PREBUILT_POOL_BASE = 'https://raw.githubusercontent.com/mohsen-niksirat/VPN-Finder/main/data/pools';
 const DUMMY_HOST_RE = /^(?:127\.|0\.0\.0\.0|localhost|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/i;
 
 function extractCountryFromText(text) {
@@ -313,12 +315,64 @@ async function fetchCommunityFeed(feed, filterCc) {
   }
 }
 
+async function fetchPrebuiltPool(mode, filterCc) {
+  const safeMode = ['ai', 'web', 'call', 'all'].includes(mode) ? mode : 'all';
+  try {
+    const res = await fetch(`${PREBUILT_POOL_BASE}/${safeMode}.b64`, {
+      cf: { cacheTtl: 300, cacheEverything: true },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return [];
+    const body = fromBase64Utf8(await res.text());
+    const out = [];
+    for (const rawLine of body.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith('#')) continue;
+      const proto = detectProtoOrEmpty(line);
+      if (!proto) continue;
+      let cc = '';
+      if (line.startsWith(VMESS_PREFIX)) {
+        try {
+          const json = JSON.parse(fromBase64Utf8(line.slice(VMESS_PREFIX.length)));
+          cc = extractCountryFromText(json?.ps || '');
+        } catch {
+          continue;
+        }
+      } else {
+        const hashIdx = line.indexOf('#');
+        if (hashIdx !== -1) cc = extractCountryFromText(line.slice(hashIdx + 1));
+      }
+      if (filterCc && cc !== filterCc) continue;
+      if (!isUsableConfigUri(line, cc, filterCc)) continue;
+      out.push({
+        uri: line,
+        cc,
+        proto,
+        verified: true,
+        fromPrebuiltAi: safeMode === 'ai',
+      });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+function detectProtoOrEmpty(uri) {
+  return detectProtocol(uri);
+}
+
 const TLS_PORTS_RE = /:(?:443|8443|2053|2083|2087|2096)(?:[/?#]|$)/;
-function scoreIranUri(uri, filterIsp = '', item = null) {
+function scoreIranUri(uri, filterIsp = '', item = null, filterMode = 'all') {
   const lower = uri.toLowerCase();
   let bonus = 0;
   if (item?.verified) bonus += 40;
+  if (item?.fromPrebuiltAi && filterMode === 'ai') bonus += 120;
   if (item?.cc && PREFERRED_EXIT_COUNTRIES.has(item.cc)) bonus += 15;
+  if (filterMode === 'call') {
+    if (item?.cc && CALL_COUNTRIES.has(item.cc)) bonus += 30;
+    if (lower.startsWith(HY2_PREFIX) || lower.startsWith(HY2_SHORT_PREFIX)) bonus += 20;
+  }
   if (lower.includes('fp=&') || lower.endsWith('fp=')) bonus -= 35;
 
   let score = 0;
@@ -479,9 +533,11 @@ export default {
     const filterCc = /^[A-Z]{2}$/.test(rawCc) ? rawCc : '';
     const rawIsp = (url.searchParams.get('isp') || '').trim().toLowerCase();
     const filterIsp = ['mci', 'irancell', 'tci'].includes(rawIsp) ? rawIsp : '';
+    const rawMode = (url.searchParams.get('mode') || 'all').trim().toLowerCase();
+    const filterMode = ['all', 'ai', 'web', 'call'].includes(rawMode) ? rawMode : 'all';
 
     const token = match[1];
-    const rateKey = `${token}:${filterCc || 'ALL'}:${filterIsp || 'ALL'}`;
+    const rateKey = `${token}:${filterCc || 'ALL'}:${filterIsp || 'ALL'}:${filterMode}`;
     const now = Date.now();
     const lastRun = lastAssemblyByToken.get(rateKey) || 0;
     if (now - lastRun < RATE_FLOOR_MS) {
@@ -490,17 +546,31 @@ export default {
     lastAssemblyByToken.set(rateKey, now);
 
     const apiKey = env?.PVL_API_KEY || '';
-    const [pvlItems, ...feedBatches] = await Promise.all([
+    const [prebuiltItems, pvlItems, ...feedBatches] = await Promise.all([
+      fetchPrebuiltPool(filterMode, filterCc),
       fetchPvlConfigs(apiKey, filterCc),
       ...COMMUNITY_FEEDS.map((f) => fetchCommunityFeed(f, filterCc)),
     ]);
 
-    const combined = [...pvlItems];
+    let combined = [...prebuiltItems, ...pvlItems];
     for (const batch of feedBatches) {
       combined.push(...batch);
     }
 
-    combined.sort((a, b) => scoreIranUri(b.uri, filterIsp, b) - scoreIranUri(a.uri, filterIsp, a));
+    if (filterMode === 'ai') {
+      const aiSafe = combined.filter(
+        (item) =>
+          item.fromPrebuiltAi ||
+          (item.cc &&
+            PREFERRED_EXIT_COUNTRIES.has(item.cc) &&
+            (item.proto === 'VLESS' || item.proto === 'HY2' || item.proto === 'TROJAN'))
+      );
+      if (aiSafe.length > 0) {
+        combined = aiSafe;
+      }
+    }
+
+    combined.sort((a, b) => scoreIranUri(b.uri, filterIsp, b, filterMode) - scoreIranUri(a.uri, filterIsp, a, filterMode));
 
     const seen = new Set();
     const finalUris = [];
@@ -520,6 +590,7 @@ export default {
     }
 
     const titleParts = [];
+    if (filterMode !== 'all') titleParts.push(filterMode.toUpperCase());
     if (filterCc) titleParts.push(filterCc);
     if (filterIsp) titleParts.push(filterIsp.toUpperCase());
     const title = titleParts.length

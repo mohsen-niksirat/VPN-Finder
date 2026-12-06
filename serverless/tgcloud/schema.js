@@ -67,6 +67,7 @@ export const subTokens = table('sub_tokens', {
   label:      text('label'),
   cc:         text('cc'),
   isp:        text('isp'),
+  mode:       text('mode'),
   createdAt:  integer('created_at').notNull(),
   lastUsedAt: integer('last_used_at'),
   revokedAt:  integer('revoked_at'),

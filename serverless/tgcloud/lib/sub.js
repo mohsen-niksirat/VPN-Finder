@@ -36,7 +36,7 @@ export async function getActiveSubToken(userId, profileId = null) {
   return rows[0];
 }
 
-export async function issueSubToken(userId, { label = null, cc = 'ALL', isp = 'ALL' } = {}) {
+export async function issueSubToken(userId, { label = null, cc = 'ALL', isp = 'ALL', mode = 'all' } = {}) {
   const token = generateSubToken();
   const now = Math.floor(Date.now() / 1000);
   await db
@@ -47,6 +47,7 @@ export async function issueSubToken(userId, { label = null, cc = 'ALL', isp = 'A
       label: label || null,
       cc: cc || 'ALL',
       isp: isp || 'ALL',
+      mode: mode || 'all',
       createdAt: now,
       lastUsedAt: null,
       revokedAt: null,
@@ -55,17 +56,18 @@ export async function issueSubToken(userId, { label = null, cc = 'ALL', isp = 'A
   return token;
 }
 
-export async function updateSubFilters(userId, profileId, { cc, isp }) {
+export async function updateSubFilters(userId, profileId, { cc, isp, mode }) {
   const row = await getActiveSubToken(userId, profileId);
   if (!row) return null;
   const nextCc = cc !== undefined ? cc : (row.cc || 'ALL');
   const nextIsp = isp !== undefined ? isp : (row.isp || 'ALL');
+  const nextMode = mode !== undefined ? mode : (row.mode || 'all');
   await db
     .update(subTokens)
-    .set({ cc: nextCc, isp: nextIsp })
+    .set({ cc: nextCc, isp: nextIsp, mode: nextMode })
     .where(eq(subTokens.id, row.id))
     .run();
-  return { ...row, cc: nextCc, isp: nextIsp };
+  return { ...row, cc: nextCc, isp: nextIsp, mode: nextMode };
 }
 
 export async function revokeSubToken(userId, profileId = null) {
@@ -89,17 +91,19 @@ export async function regenerateSubToken(userId, profileId = null) {
   const existing = await getActiveSubToken(userId, profileId);
   const cc = existing?.cc || 'ALL';
   const isp = existing?.isp || 'ALL';
+  const mode = existing?.mode || 'all';
   const label = existing?.label || null;
   if (existing) {
     await revokeSubToken(userId, existing.id);
   }
-  return await issueSubToken(userId, { label, cc, isp });
+  return await issueSubToken(userId, { label, cc, isp, mode });
 }
 
-export function buildSubUrl(base, token, { cc = 'ALL', isp = 'ALL' } = {}) {
+export function buildSubUrl(base, token, { cc = 'ALL', isp = 'ALL', mode = 'all' } = {}) {
   const params = [];
   if (cc && cc !== 'ALL') params.push(`cc=${encodeURIComponent(cc)}`);
   if (isp && isp !== 'ALL') params.push(`isp=${encodeURIComponent(isp)}`);
+  if (mode && mode !== 'all') params.push(`mode=${encodeURIComponent(mode)}`);
   return params.length ? `${base}/sub/${token}?${params.join('&')}` : `${base}/sub/${token}`;
 }
 
@@ -122,10 +126,18 @@ const ISP_LABELS = {
   tci: { en: 'Mokhaberat (TCI)', fa: 'مخابرات' },
 };
 
-export function subLinkText(url, lang, { regenerated = false, cc = 'ALL', isp = 'ALL', profileNum = 1, totalProfiles = 1 } = {}) {
+const MODE_LABELS = {
+  all: { en: 'All-Purpose', fa: 'همه‌منظوره' },
+  ai: { en: 'AI (Gemini / GPT)', fa: 'هوش مصنوعی (جمینای)' },
+  web: { en: 'Web & Social', fa: 'وبگردی و یوتیوب' },
+  call: { en: 'Low-Ping / Call', fa: 'پینگ پایین / تماس' },
+};
+
+export function subLinkText(url, lang, { regenerated = false, cc = 'ALL', isp = 'ALL', mode = 'all', profileNum = 1, totalProfiles = 1 } = {}) {
   const fa = isFa(lang);
   const ccLabel = cc && cc !== 'ALL' ? cc : (fa ? 'همه کشورها' : 'All');
   const ispLabel = ISP_LABELS[isp]?.[fa ? 'fa' : 'en'] || ISP_LABELS.ALL[fa ? 'fa' : 'en'];
+  const modeLabel = MODE_LABELS[mode]?.[fa ? 'fa' : 'en'] || MODE_LABELS.all[fa ? 'fa' : 'en'];
   const profBadge = totalProfiles > 1 ? ` [#${profileNum}/${totalProfiles}]` : '';
 
   if (fa) {
@@ -134,7 +146,7 @@ export function subLinkText(url, lang, { regenerated = false, cc = 'ALL', isp = 
       : `🔗 لینک اشتراک شخصی شما${profBadge}:\n\n`;
     return (
       `${prefix}<code>${url}</code>\n\n` +
-      `🎯 <b>فیلتر فعال:</b> ${ccLabel} · ${ispLabel}\n` +
+      `🎯 <b>فیلتر فعال:</b> ${modeLabel} · ${ccLabel} · ${ispLabel}\n` +
       '📱 <b>نحوه استفاده:</b> لینک را کپی کرده و در Hiddify، v2rayNG، Karing یا Streisand با <b>Import / Add from clipboard</b> اضافه کنید (هر ۶ ساعت خودکار آپدیت می‌شود).\n\n' +
       'ℹ️ شامل VLESS Reality، Hysteria2، TUIC، Trojan، VMess و Shadowsocks از چند منبع با اولویت نت ایران (بدون محدودیت حجم از سمت ربات).\n' +
       '⚠️ <b>امنیت:</b> هر کسی این لینک را داشته باشد می‌تواند استفاده کند — در صورت لو رفتن «بازسازی» را بزنید.'
@@ -145,7 +157,7 @@ export function subLinkText(url, lang, { regenerated = false, cc = 'ALL', isp = 
     : `🔗 Your personal subscription link${profBadge}:\n\n`;
   return (
     `${prefix}<code>${url}</code>\n\n` +
-    `🎯 <b>Active filter:</b> ${ccLabel} · ${ispLabel}\n` +
+    `🎯 <b>Active filter:</b> ${modeLabel} · ${ccLabel} · ${ispLabel}\n` +
     '📱 <b>How to import:</b> Copy the URL and tap <b>Import / Add from clipboard</b> in Hiddify, v2rayNG, Karing, or Streisand (auto-updates every 6h).\n\n' +
     'ℹ️ Includes VLESS Reality, Hysteria2, TUIC, Trojan, VMess, and Shadowsocks from curated multi-source feeds (no per-user data cap).\n' +
     '⚠️ <b>Security:</b> Anyone with this link can use it — tap Regenerate if it leaks.'
@@ -170,9 +182,17 @@ const SUB_ISPS = [
   ['tci', '☎️ مخابرات', '☎️ TCI'],
 ];
 
-export function subKeyboard(lang, { cc = 'ALL', isp = 'ALL', profiles = [], activeId = null } = {}) {
+const SUB_MODES = [
+  ['all', '⚡ همه', '⚡ All'],
+  ['ai', '🤖 هوش مصنوعی', '🤖 AI'],
+  ['web', '🌐 وبگردی', '🌐 Web'],
+  ['call', '🎮 پینگ پایین', '🎮 Low-Ping'],
+];
+
+export function subKeyboard(lang, { cc = 'ALL', isp = 'ALL', mode = 'all', profiles = [], activeId = null } = {}) {
   const activeCc = (cc || 'ALL').toUpperCase();
   const activeIsp = isp || 'ALL';
+  const activeMode = mode || 'all';
   const fa = isFa(lang);
   const pid = activeId || (profiles[0]?.id ?? 0);
 
@@ -195,8 +215,15 @@ export function subKeyboard(lang, { cc = 'ALL', isp = 'ALL', profiles = [], acti
       callback_data: `sub:isp:${code}:${pid}`,
     };
   });
+  const modeRow = SUB_MODES.map(([code, labelFa, labelEn]) => {
+    const lbl = fa ? labelFa : labelEn;
+    return {
+      text: activeMode === code ? `✓ ${lbl}` : lbl,
+      callback_data: `sub:mode:${code}:${pid}`,
+    };
+  });
 
-  const rows = [ccRow1, ccRow2, ispRow];
+  const rows = [modeRow, ccRow1, ccRow2, ispRow];
 
   if (profiles.length > 0) {
     const profRow = profiles.map((p, idx) => ({
@@ -238,13 +265,14 @@ export async function sendSubResponse({ chatId, userId, lang, sendMsg, profileId
   const idx = profiles.findIndex((p) => Number(p.id) === Number(active.id)) + 1;
   const cc = active.cc || 'ALL';
   const isp = active.isp || 'ALL';
-  const url = buildSubUrl(base, active.token, { cc, isp });
+  const mode = active.mode || 'all';
+  const url = buildSubUrl(base, active.token, { cc, isp, mode });
 
   await sendMsg({
     chat_id: chatId,
-    text: subLinkText(url, lang, { cc, isp, profileNum: idx, totalProfiles: profiles.length }),
+    text: subLinkText(url, lang, { cc, isp, mode, profileNum: idx, totalProfiles: profiles.length }),
     parse_mode: 'HTML',
     disable_web_page_preview: true,
-    reply_markup: subKeyboard(lang, { cc, isp, profiles, activeId: active.id }),
+    reply_markup: subKeyboard(lang, { cc, isp, mode, profiles, activeId: active.id }),
   });
 }

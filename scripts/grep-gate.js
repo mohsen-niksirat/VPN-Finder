@@ -51,6 +51,7 @@ const RULES = [
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (IGNORED_DIRS.has(entry.name)) continue;
+    if (entry.name.endsWith('.thrbackup') || entry.name.endsWith('.rwlbackup')) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       walk(full, out);

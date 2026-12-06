@@ -202,15 +202,17 @@ export default async function (cq) {
     const idx = Math.max(1, profiles.findIndex((p) => Number(p.id) === Number(active.id)) + 1);
     const cc = active.cc || 'ALL';
     const isp = active.isp || 'ALL';
-    const url = buildSubUrl(base, active.token, { cc, isp });
+    const mode = active.mode || 'all';
+    const url = buildSubUrl(base, active.token, { cc, isp, mode });
     const text = subLinkText(url, lang, {
       regenerated,
       cc,
       isp,
+      mode,
       profileNum: idx,
       totalProfiles: profiles.length,
     });
-    const reply_markup = subKeyboard(lang, { cc, isp, profiles, activeId: active.id });
+    const reply_markup = subKeyboard(lang, { cc, isp, mode, profiles, activeId: active.id });
     const msgId = cq.message?.message_id;
     if (!dryRun && msgId) {
       await api
@@ -228,16 +230,18 @@ export default async function (cq) {
     }
   };
 
-  if (data.startsWith('sub:cc:') || data.startsWith('sub:isp:')) {
+  if (data.startsWith('sub:cc:') || data.startsWith('sub:isp:') || data.startsWith('sub:mode:')) {
     const parts = data.split(':');
-    const kind = parts[1]; // 'cc' | 'isp'
-    const val = parts[2] || 'ALL';
+    const kind = parts[1]; // 'cc' | 'isp' | 'mode'
+    const val = parts[2] || (kind === 'mode' ? 'all' : 'ALL');
     const pid = Number(parts[3] || 0) || null;
-    const updated = await updateSubFilters(
-      userId,
-      pid,
-      kind === 'cc' ? { cc: val.toUpperCase() } : { isp: val }
-    );
+    const patch =
+      kind === 'cc'
+        ? { cc: val.toUpperCase() }
+        : kind === 'mode'
+          ? { mode: val.toLowerCase() }
+          : { isp: val };
+    const updated = await updateSubFilters(userId, pid, patch);
     if (updated) {
       await renderEditedSub(updated);
     } else {
