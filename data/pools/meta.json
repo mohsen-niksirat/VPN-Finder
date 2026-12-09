@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-09T03:18:58.164Z",
+  "updated_at": "2026-12-09T17:41:11.125Z",
   "total_fetched": 835,
-  "unique_deduped": 527,
+  "unique_deduped": 538,
   "xray_tested": 240,
   "passed_web": 0,
   "passed_ai": 0,
-  "hy2_kept": 40,
+  "hy2_kept": 38,
   "counts": {
     "ai": 0,
-    "web": 40,
-    "call": 40,
-    "all": 40
+    "web": 38,
+    "call": 38,
+    "all": 38
   }
 }
