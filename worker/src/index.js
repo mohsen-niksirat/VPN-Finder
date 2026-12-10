@@ -80,6 +80,30 @@ const COMMUNITY_FEEDS = [
     base64: false,
     limit: 20,
   },
+  {
+    name: 'Kingo-VPN',
+    url: 'https://raw.githubusercontent.com/kingowow/Kingo-vpn/main/merged_config.txt',
+    base64: false,
+    limit: 40,
+  },
+  {
+    name: 'AetrisVPN',
+    url: 'https://raw.githubusercontent.com/flaafix/AetrisVPN/refs/heads/main/AetrisVPN.txt',
+    base64: false,
+    limit: 30,
+  },
+  {
+    name: 'Enzonic-VLESS',
+    url: 'https://cfnew-nimbus4576.enzonic.dev/8a7e9ce8-df98-4136-97eb-d17c8c6d9b52/sub',
+    base64: true,
+    limit: 25,
+  },
+  {
+    name: 'CAA-V2ray',
+    url: 'https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs',
+    base64: false,
+    limit: 25,
+  },
 ];
 
 const lastAssemblyByToken = new Map();

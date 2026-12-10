@@ -36,6 +36,14 @@ const FEEDS = [
   { name: 'WhiteDNS', url: 'https://raw.githubusercontent.com/iampedii/whitedns-sub/refs/heads/main/base64.txt', b64: true, limit: 40, verified: false },
   { name: 'ShadowException', url: 'https://raw.githubusercontent.com/ShadowException/VPN/refs/heads/main/configs/VPN-cat', b64: false, limit: 40, verified: false },
   { name: 'AutoVPN-V2', url: 'https://raw.githubusercontent.com/acymz/AutoVPN/refs/heads/main/data/V2.txt', b64: true, limit: 40, verified: false },
+  { name: 'AetrisVPN', url: 'https://raw.githubusercontent.com/flaafix/AetrisVPN/refs/heads/main/AetrisVPN.txt', b64: false, limit: 60, verified: false },
+  { name: 'AetrisVPN-Black', url: 'https://raw.githubusercontent.com/flaafix/AetrisVPN-black-list/refs/heads/main/configs.txt', b64: false, limit: 50, verified: false },
+  { name: 'AetrisVPN-White', url: 'https://raw.githubusercontent.com/flaafix/AetrisVPN-white-list-lite/refs/heads/main/AetrisVPN.txt', b64: false, limit: 40, verified: false },
+  { name: 'CAA-V2ray', url: 'https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs', b64: false, limit: 60, verified: false },
+  { name: 'Kort-White', url: 'https://raw.githubusercontent.com/kort0881/vpn-checker-backend/main/checked/RU_Best/ru_white_all_part3.txt', b64: false, limit: 50, verified: false },
+  { name: 'Mosifree-SS', url: 'https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/refs/heads/main/SS', b64: false, limit: 40, verified: false },
+  { name: 'Enzonic-VLESS', url: 'https://cfnew-nimbus4576.enzonic.dev/8a7e9ce8-df98-4136-97eb-d17c8c6d9b52/sub', b64: true, limit: 50, verified: false },
+  { name: 'Kingo-VPN', url: 'https://raw.githubusercontent.com/kingowow/Kingo-vpn/main/merged_config.txt', b64: false, limit: 80, verified: false },
 ];
 
 const NON_COUNTRY_CODES = new Set(['XX', 'WS', 'SS', 'IP', 'UP', 'OK', 'TX', 'RX', 'CF']);
