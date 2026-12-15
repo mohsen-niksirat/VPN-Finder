@@ -104,6 +104,12 @@ const COMMUNITY_FEEDS = [
     base64: false,
     limit: 25,
   },
+  {
+    name: 'Sub-MWRI',
+    url: 'https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all.txt',
+    base64: false,
+    limit: 40,
+  },
 ];
 
 const lastAssemblyByToken = new Map();

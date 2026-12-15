@@ -44,6 +44,7 @@ const FEEDS = [
   { name: 'Mosifree-SS', url: 'https://raw.githubusercontent.com/Mosifree/-FREE2CONFIG/refs/heads/main/SS', b64: false, limit: 40, verified: false },
   { name: 'Enzonic-VLESS', url: 'https://cfnew-nimbus4576.enzonic.dev/8a7e9ce8-df98-4136-97eb-d17c8c6d9b52/sub', b64: true, limit: 50, verified: false },
   { name: 'Kingo-VPN', url: 'https://raw.githubusercontent.com/kingowow/Kingo-vpn/main/merged_config.txt', b64: false, limit: 80, verified: false },
+  { name: 'Sub-MWRI', url: 'https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all.txt', b64: false, limit: 80, verified: false },
 ];
 
 const NON_COUNTRY_CODES = new Set(['XX', 'WS', 'SS', 'IP', 'UP', 'OK', 'TX', 'RX', 'CF']);
