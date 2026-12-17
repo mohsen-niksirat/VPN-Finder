@@ -45,6 +45,11 @@ const FEEDS = [
   { name: 'Enzonic-VLESS', url: 'https://cfnew-nimbus4576.enzonic.dev/8a7e9ce8-df98-4136-97eb-d17c8c6d9b52/sub', b64: true, limit: 50, verified: false },
   { name: 'Kingo-VPN', url: 'https://raw.githubusercontent.com/kingowow/Kingo-vpn/main/merged_config.txt', b64: false, limit: 80, verified: false },
   { name: 'Sub-MWRI', url: 'https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all.txt', b64: false, limit: 80, verified: false },
+  { name: 'ShellShift-VLESS', url: 'https://raw.githubusercontent.com/tuftytech/ShellShift/subs/sub_vless.txt', b64: false, limit: 80, verified: false },
+  { name: 'ShellShift-HY2', url: 'https://raw.githubusercontent.com/tuftytech/ShellShift/subs/sub_hy2.txt', b64: false, limit: 30, verified: false },
+  { name: 'SplateVPN', url: 'https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt', b64: false, limit: 50, verified: false },
+  { name: 'MyAppVPN', url: 'https://cdn.jsdelivr.net/gh/indelingDanil/MyAppVPN-subs@output/vless.txt', b64: false, limit: 60, verified: false },
+  { name: 'SabkiVPN', url: 'https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt', b64: false, limit: 80, verified: false },
 ];
 
 const NON_COUNTRY_CODES = new Set(['XX', 'WS', 'SS', 'IP', 'UP', 'OK', 'TX', 'RX', 'CF']);

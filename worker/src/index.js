@@ -110,6 +110,18 @@ const COMMUNITY_FEEDS = [
     base64: false,
     limit: 40,
   },
+  {
+    name: 'ShellShift-VLESS',
+    url: 'https://raw.githubusercontent.com/tuftytech/ShellShift/subs/sub_vless.txt',
+    base64: false,
+    limit: 30,
+  },
+  {
+    name: 'SabkiVPN',
+    url: 'https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt',
+    base64: false,
+    limit: 30,
+  },
 ];
 
 const lastAssemblyByToken = new Map();
