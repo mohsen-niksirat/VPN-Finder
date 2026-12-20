@@ -1,7 +1,7 @@
 const PVL_BASE_URL = 'https://publicvpnlist.com/api/v1';
 const SUB_PATH_RE = /^\/sub\/([a-f0-9]{48})$/;
 const SUB_PROTOCOLS = ['hysteria2', 'vless', 'trojan', 'tuic', 'vmess', 'shadowsocks'];
-const MAX_PVL_PER_PROTOCOL = 4;
+const MAX_PVL_PER_PROTOCOL = 3;
 const MAX_TOTAL = 300;
 const RATE_FLOOR_MS = 60_000;
 
@@ -121,6 +121,27 @@ const COMMUNITY_FEEDS = [
     url: 'https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt',
     base64: false,
     limit: 30,
+  },
+  {
+    name: 'Bounty-VPN',
+    url: 'https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt',
+    base64: false,
+    limit: 35,
+    verified: true,
+  },
+  {
+    name: 'PattN-Top100',
+    url: 'https://raw.githubusercontent.com/mani-moh/pattn/master/subs/top100.txt',
+    base64: false,
+    limit: 30,
+    verified: true,
+  },
+  {
+    name: 'PattN-Lite500',
+    url: 'https://raw.githubusercontent.com/mani-moh/pattn/master/subs/lite500.txt',
+    base64: false,
+    limit: 45,
+    verified: true,
   },
 ];
 

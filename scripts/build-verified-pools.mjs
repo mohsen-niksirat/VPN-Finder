@@ -50,6 +50,10 @@ const FEEDS = [
   { name: 'SplateVPN', url: 'https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt', b64: false, limit: 50, verified: false },
   { name: 'MyAppVPN', url: 'https://cdn.jsdelivr.net/gh/indelingDanil/MyAppVPN-subs@output/vless.txt', b64: false, limit: 60, verified: false },
   { name: 'SabkiVPN', url: 'https://raw.githubusercontent.com/kilib1k/Sabkivpnfree/main/subscription.txt', b64: false, limit: 80, verified: false },
+  { name: 'Bounty-VPN', url: 'https://raw.githubusercontent.com/grisha-seleznev/free-vless-keys-russia/main/sub.txt', b64: false, limit: 80, verified: true },
+  { name: 'Mega-VPN', url: 'https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/main/sub.txt', b64: false, limit: 25, verified: false },
+  { name: 'PattN-Top100', url: 'https://raw.githubusercontent.com/mani-moh/pattn/master/subs/top100.txt', b64: false, limit: 60, verified: true },
+  { name: 'PattN-Lite500', url: 'https://raw.githubusercontent.com/mani-moh/pattn/master/subs/lite500.txt', b64: false, limit: 100, verified: true },
 ];
 
 const NON_COUNTRY_CODES = new Set(['XX', 'WS', 'SS', 'IP', 'UP', 'OK', 'TX', 'RX', 'CF']);
