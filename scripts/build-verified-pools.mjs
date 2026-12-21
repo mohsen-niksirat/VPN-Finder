@@ -54,12 +54,16 @@ const FEEDS = [
   { name: 'Mega-VPN', url: 'https://raw.githubusercontent.com/Andrejewild/happ-v2rayng-configs/main/sub.txt', b64: false, limit: 25, verified: false },
   { name: 'PattN-Top100', url: 'https://raw.githubusercontent.com/mani-moh/pattn/master/subs/top100.txt', b64: false, limit: 60, verified: true },
   { name: 'PattN-Lite500', url: 'https://raw.githubusercontent.com/mani-moh/pattn/master/subs/lite500.txt', b64: false, limit: 100, verified: true },
+  { name: 'Lantern-Sub', url: 'https://lantern-sub.moohm33ab-mhbi.workers.dev/sub', b64: false, limit: 20, verified: true },
 ];
 
 const NON_COUNTRY_CODES = new Set(['XX', 'WS', 'SS', 'IP', 'UP', 'OK', 'TX', 'RX', 'CF']);
 const BLOCKED_EXIT_COUNTRIES = new Set(['IR', 'CN', 'HK', 'RU', 'BY']);
 const CALL_COUNTRIES = new Set(['DE', 'NL', 'FI', 'FR', 'CH', 'GB', 'SE', 'TR', 'AE']);
 const DUMMY_HOST_RE = /^(?:127\.|0\.0\.0\.0|localhost|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/i;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const SAFE_SS_CIPHERS = new Set(['aes-128-gcm', 'aes-256-gcm', 'chacha20-poly1305', 'chacha20-ietf-poly1305', 'xchacha20-poly1305', 'xchacha20-ietf-poly1305']);
+const SAFE_FPS = new Set(['chrome', 'firefox', 'safari', 'ios', 'android', 'edge', '360', 'qq', 'random', 'randomized']);
 
 function fromB64(b64) {
   return Buffer.from(String(b64 || '').replace(/\s+/g, ''), 'base64').toString('utf8');
@@ -126,6 +130,7 @@ function isUsableUri(uri, cc) {
   const host = dk.slice(firstColon + 1, lastColon);
   if (!host || DUMMY_HOST_RE.test(host)) return false;
   if (cc && BLOCKED_EXIT_COUNTRIES.has(cc)) return false;
+  if (uri.startsWith(P_VLESS) && !/[?&]security=(?:reality|tls)\b/i.test(uri)) return false;
   if (uri.toLowerCase().includes('security=reality') && !/[?&]pbk=[^&#]+/i.test(uri)) return false;
   return true;
 }
@@ -182,6 +187,7 @@ function parseUriToXrayOutbound(uri, tag) {
     if (uri.startsWith(P_VMESS)) {
       const j = JSON.parse(fromB64(uri.slice(P_VMESS.length)));
       if (!j?.add || !j?.port || !j?.id) return null;
+      if (!UUID_RE.test(String(j.id)) || j.tls !== 'tls') return null;
       return {
         tag,
         protocol: 'vmess',
@@ -211,11 +217,22 @@ function parseUriToXrayOutbound(uri, tag) {
 
     if (scheme === 'vless') {
       const id = decodeURIComponent(u.username || '');
-      if (!id) return null;
+      if (!id || !UUID_RE.test(id)) return null;
       const security = (q.get('security') || 'none').toLowerCase();
-      if (security === 'reality' && !q.get('pbk')) return null;
+      if (security !== 'reality' && security !== 'tls') return null;
+      const pbk = q.get('pbk') || '';
+      const sni = q.get('sni') || '';
+      const sid = q.get('sid') || '';
+      if (security === 'reality') {
+        if (!/^[A-Za-z0-9_-]{42,45}=*$/.test(pbk)) return null;
+        if (!sni) return null;
+        if (!/^[0-9a-fA-F]{0,16}$/.test(sid) || sid.length % 2 !== 0) return null;
+      }
       const net = (q.get('type') || 'tcp').toLowerCase();
-      const flow = q.get('flow') || '';
+      const rawFlow = q.get('flow') || '';
+      const flow = net === 'tcp' && (security === 'reality' || security === 'tls') ? rawFlow : '';
+      const rawFp = (q.get('fp') || '').toLowerCase();
+      const fp = SAFE_FPS.has(rawFp) ? rawFp : 'chrome';
       return {
         tag,
         protocol: 'vless',
@@ -233,10 +250,10 @@ function parseUriToXrayOutbound(uri, tag) {
         streamSettings: buildStreamSettings({
           net,
           security,
-          sni: q.get('sni') || '',
-          fp: q.get('fp') || 'chrome',
-          pbk: q.get('pbk') || '',
-          sid: q.get('sid') || '',
+          sni,
+          fp,
+          pbk,
+          sid,
           spx: q.get('spx') || '/',
           host: q.get('host') || '',
           pathStr: q.get('path') || '/',
@@ -285,7 +302,7 @@ function parseUriToXrayOutbound(uri, tag) {
         method = decoded.slice(0, colon);
         password = decoded.slice(colon + 1);
       }
-      if (!method || !password) return null;
+      if (!method || !password || !SAFE_SS_CIPHERS.has(method.toLowerCase())) return null;
       return {
         tag,
         protocol: 'shadowsocks',
@@ -314,7 +331,7 @@ async function fetchAllFeeds() {
       let count = 0;
       for (const raw of lines) {
         if (count >= f.limit) break;
-        const line = raw.trim();
+        const line = raw.trim().replace(/&amp;/g, '&');
         if (!line || line.startsWith('#')) continue;
         const proto = detectProto(line);
         if (!proto) continue;
@@ -385,19 +402,51 @@ async function testBatchWithXray(xrayBin, batch, basePort = 18000) {
   if (validItems.length === 0) return [];
 
   const cfgPath = path.join(os.tmpdir(), `xray-pool-${Date.now()}-${Math.random().toString(36).slice(2)}.json`);
-  fs.writeFileSync(cfgPath, JSON.stringify({
-    log: { loglevel: 'none' },
-    inbounds,
-    outbounds,
-    routing: { rules },
+  const writeCfg = (items) => {
+    fs.writeFileSync(cfgPath, JSON.stringify({
+      log: { loglevel: 'none' },
+      inbounds: items.map((x) => x.inbound),
+      outbounds: items.map((x) => x.outbound),
+      routing: { rules: items.map((x) => x.rule) },
+    }));
+  };
+
+  let entries = validItems.map(({ item, port }, idx) => ({
+    item,
+    port,
+    inbound: inbounds[idx],
+    outbound: outbounds[idx],
+    rule: rules[idx],
   }));
+
+  writeCfg(entries);
+  try {
+    await execFileAsync(xrayBin, ['run', '-test', '-c', cfgPath], { timeout: 4000 });
+  } catch {
+    const filtered = [];
+    for (const e of entries) {
+      writeCfg([e]);
+      try {
+        await execFileAsync(xrayBin, ['run', '-test', '-c', cfgPath], { timeout: 2500 });
+        filtered.push(e);
+      } catch {
+        // skip invalid outbound so one bad URI never crashes the whole batch
+      }
+    }
+    entries = filtered;
+    if (entries.length === 0) {
+      try { fs.unlinkSync(cfgPath); } catch {}
+      return [];
+    }
+    writeCfg(entries);
+  }
 
   const proc = spawn(xrayBin, ['run', '-c', cfgPath], { stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 900));
 
   const results = [];
   try {
-    await Promise.all(validItems.map(async ({ item, port }) => {
+    await Promise.all(entries.map(async ({ item, port }) => {
       const web = await testProxyCurl(port, 'https://www.google.com/generate_204', 6);
       if (web.code !== 204) return;
       const gem = await testProxyCurl(port, 'https://gemini.google.com/app', 7);
@@ -434,14 +483,18 @@ async function main() {
   deduped.sort((a, b) => Number(b.verified) - Number(a.verified));
 
   const hy2Items = deduped.filter((x) => x.proto === 'HY2').slice(0, 40);
-  const xrayCandidates = deduped.filter((x) => x.proto !== 'HY2').slice(0, 240);
+  const xrayCandidates = deduped.filter((x) => x.proto !== 'HY2').slice(0, 400);
 
   const testedResults = [];
   const BATCH_SIZE = 20;
-  for (let i = 0; i < xrayCandidates.length; i += BATCH_SIZE) {
-    const batch = xrayCandidates.slice(i, i + BATCH_SIZE);
-    const res = await testBatchWithXray(xrayBin, batch, 18000);
-    testedResults.push(...res);
+  for (let i = 0; i < xrayCandidates.length; i += BATCH_SIZE * 2) {
+    const b1 = xrayCandidates.slice(i, i + BATCH_SIZE);
+    const b2 = xrayCandidates.slice(i + BATCH_SIZE, i + BATCH_SIZE * 2);
+    const pair = await Promise.all([
+      b1.length ? testBatchWithXray(xrayBin, b1, 18000) : Promise.resolve([]),
+      b2.length ? testBatchWithXray(xrayBin, b2, 18100) : Promise.resolve([]),
+    ]);
+    testedResults.push(...pair[0], ...pair[1]);
   }
 
   testedResults.sort((a, b) => a.latencyMs - b.latencyMs);

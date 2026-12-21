@@ -2,7 +2,7 @@ const PVL_BASE_URL = 'https://publicvpnlist.com/api/v1';
 const SUB_PATH_RE = /^\/sub\/([a-f0-9]{48})$/;
 const SUB_PROTOCOLS = ['hysteria2', 'vless', 'trojan', 'tuic', 'vmess', 'shadowsocks'];
 const MAX_PVL_PER_PROTOCOL = 3;
-const MAX_TOTAL = 300;
+const MAX_TOTAL = 120;
 const RATE_FLOOR_MS = 60_000;
 
 const VMESS_PREFIX = 'vmess' + '://';
@@ -63,24 +63,6 @@ const COMMUNITY_FEEDS = [
     limit: 20,
   },
   {
-    name: 'mahdibland',
-    url: 'https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity',
-    base64: true,
-    limit: 15,
-  },
-  {
-    name: 'Au1rxx',
-    url: 'https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt',
-    base64: true,
-    limit: 15,
-  },
-  {
-    name: 'UCIran-X',
-    url: 'https://raw.githubusercontent.com/UCSubLink/UCIRANIR/refs/heads/main/output/X.txt',
-    base64: false,
-    limit: 20,
-  },
-  {
     name: 'Kingo-VPN',
     url: 'https://raw.githubusercontent.com/kingowow/Kingo-vpn/main/merged_config.txt',
     base64: false,
@@ -96,12 +78,6 @@ const COMMUNITY_FEEDS = [
     name: 'Enzonic-VLESS',
     url: 'https://cfnew-nimbus4576.enzonic.dev/8a7e9ce8-df98-4136-97eb-d17c8c6d9b52/sub',
     base64: true,
-    limit: 25,
-  },
-  {
-    name: 'CAA-V2ray',
-    url: 'https://raw.githubusercontent.com/CAA-Family/CAA_V2ray/main/All-Configs',
-    base64: false,
     limit: 25,
   },
   {
@@ -141,6 +117,13 @@ const COMMUNITY_FEEDS = [
     url: 'https://raw.githubusercontent.com/mani-moh/pattn/master/subs/lite500.txt',
     base64: false,
     limit: 45,
+    verified: true,
+  },
+  {
+    name: 'Lantern-Sub',
+    url: 'https://lantern-sub.moohm33ab-mhbi.workers.dev/sub',
+    base64: false,
+    limit: 15,
     verified: true,
   },
 ];
@@ -256,8 +239,17 @@ function isUsableConfigUri(uri, cc, filterCc) {
   const host = dk.slice(firstColon + 1, lastColon);
   if (!host || DUMMY_HOST_RE.test(host)) return false;
   if (!filterCc && cc && BLOCKED_EXIT_COUNTRIES.has(cc)) return false;
-  if (uri.toLowerCase().includes('security=reality') && !/[?&]pbk=[^&#]+/i.test(uri)) {
+  if (/:(?:80|8080)$/.test(dk)) return false;
+  if (uri.startsWith(VLESS_PREFIX) && !/[?&]security=(?:reality|tls)\b/i.test(uri)) {
     return false;
+  }
+  const lower = uri.toLowerCase();
+  if (lower.includes('security=reality')) {
+    if (!/[?&]pbk=[A-Za-z0-9_-]{40,}/i.test(uri)) return false;
+    const sidMatch = /[?&]sid=([^&#]+)/i.exec(uri);
+    if (sidMatch && (!/^[0-9a-f]{1,16}$/i.test(sidMatch[1]) || sidMatch[1].length % 2 !== 0)) {
+      return false;
+    }
   }
   return true;
 }
@@ -349,7 +341,7 @@ async function fetchCommunityFeed(feed, filterCc) {
     const out = [];
     for (const rawLine of lines) {
       if (out.length >= feed.limit) break;
-      const line = rawLine.trim();
+      const line = rawLine.trim().replace(/&amp;/g, '&');
       if (!line || line.startsWith('#')) continue;
       const proto = detectProtocol(line);
       if (!proto) continue;
@@ -389,7 +381,7 @@ async function fetchPrebuiltPool(mode, filterCc) {
     const body = fromBase64Utf8(await res.text());
     const out = [];
     for (const rawLine of body.split(/\r?\n/)) {
-      const line = rawLine.trim();
+      const line = rawLine.trim().replace(/&amp;/g, '&');
       if (!line || line.startsWith('#')) continue;
       const proto = detectProtoOrEmpty(line);
       if (!proto) continue;
@@ -412,6 +404,7 @@ async function fetchPrebuiltPool(mode, filterCc) {
         cc,
         proto,
         verified: true,
+        fromPrebuilt: true,
         fromPrebuiltAi: safeMode === 'ai',
       });
     }
@@ -430,7 +423,7 @@ function scoreIranUri(uri, filterIsp = '', item = null, filterMode = 'all') {
   const lower = uri.toLowerCase();
   let bonus = 0;
   if (item?.verified) bonus += 40;
-  if (item?.fromPrebuiltAi && filterMode === 'ai') bonus += 120;
+  if (item?.fromPrebuilt) bonus += 120;
   if (item?.cc && PREFERRED_EXIT_COUNTRIES.has(item.cc)) bonus += 15;
   if (filterMode === 'call') {
     if (item?.cc && CALL_COUNTRIES.has(item.cc)) bonus += 30;
@@ -618,6 +611,11 @@ export default {
     let combined = [...prebuiltItems, ...pvlItems];
     for (const batch of feedBatches) {
       combined.push(...batch);
+    }
+
+    const verifiedOnly = combined.filter((item) => item.fromPrebuilt || item.verified);
+    if (verifiedOnly.length >= 40) {
+      combined = verifiedOnly;
     }
 
     if (filterMode === 'ai') {
