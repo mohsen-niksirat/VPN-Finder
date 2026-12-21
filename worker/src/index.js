@@ -371,7 +371,7 @@ async function fetchCommunityFeed(feed, filterCc) {
 }
 
 async function fetchPrebuiltPool(mode, filterCc) {
-  const safeMode = ['ai', 'web', 'call', 'all'].includes(mode) ? mode : 'all';
+  const safeMode = ['ai', 'web', 'call', 'all', 'tested'].includes(mode) ? mode : 'all';
   try {
     const res = await fetch(`${PREBUILT_POOL_BASE}/${safeMode}.b64`, {
       cf: { cacheTtl: 300, cacheEverything: true },
@@ -590,7 +590,7 @@ export default {
     const rawIsp = (url.searchParams.get('isp') || '').trim().toLowerCase();
     const filterIsp = ['mci', 'irancell', 'tci'].includes(rawIsp) ? rawIsp : '';
     const rawMode = (url.searchParams.get('mode') || 'all').trim().toLowerCase();
-    const filterMode = ['all', 'ai', 'web', 'call'].includes(rawMode) ? rawMode : 'all';
+    const filterMode = ['all', 'ai', 'web', 'call', 'tested'].includes(rawMode) ? rawMode : 'all';
 
     const token = match[1];
     const rateKey = `${token}:${filterCc || 'ALL'}:${filterIsp || 'ALL'}:${filterMode}`;
@@ -608,14 +608,22 @@ export default {
       ...COMMUNITY_FEEDS.map((f) => fetchCommunityFeed(f, filterCc)),
     ]);
 
-    let combined = [...prebuiltItems, ...pvlItems];
-    for (const batch of feedBatches) {
-      combined.push(...batch);
-    }
+    let combined = [];
+    if (filterMode === 'tested') {
+      const testedOnlyItems = prebuiltItems.length > 0
+        ? prebuiltItems
+        : await fetchPrebuiltPool('ai', filterCc);
+      combined = testedOnlyItems.length > 0 ? testedOnlyItems : [...prebuiltItems, ...pvlItems];
+    } else {
+      combined = [...prebuiltItems, ...pvlItems];
+      for (const batch of feedBatches) {
+        combined.push(...batch);
+      }
 
-    const verifiedOnly = combined.filter((item) => item.fromPrebuilt || item.verified);
-    if (verifiedOnly.length >= 40) {
-      combined = verifiedOnly;
+      const verifiedOnly = combined.filter((item) => item.fromPrebuilt || item.verified);
+      if (verifiedOnly.length >= 40) {
+        combined = verifiedOnly;
+      }
     }
 
     if (filterMode === 'ai') {

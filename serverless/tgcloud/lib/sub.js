@@ -128,6 +128,7 @@ const ISP_LABELS = {
 
 const MODE_LABELS = {
   all: { en: 'All-Purpose', fa: 'همه‌منظوره' },
+  tested: { en: 'Verified (Live-Tested)', fa: 'تست‌شده‌ها (یوتیوب + AI)' },
   ai: { en: 'AI (Gemini / GPT)', fa: 'هوش مصنوعی (جمینای)' },
   web: { en: 'Web & Social', fa: 'وبگردی و یوتیوب' },
   call: { en: 'Low-Ping / Call', fa: 'پینگ پایین / تماس' },
@@ -184,6 +185,7 @@ const SUB_ISPS = [
 
 const SUB_MODES = [
   ['all', '⚡ همه', '⚡ All'],
+  ['tested', '✅ تست‌شده‌ها', '✅ Tested'],
   ['ai', '🤖 هوش مصنوعی', '🤖 AI'],
   ['web', '🌐 وبگردی', '🌐 Web'],
   ['call', '🎮 پینگ پایین', '🎮 Low-Ping'],
@@ -215,7 +217,7 @@ export function subKeyboard(lang, { cc = 'ALL', isp = 'ALL', mode = 'all', profi
       callback_data: `sub:isp:${code}:${pid}`,
     };
   });
-  const modeRow = SUB_MODES.map(([code, labelFa, labelEn]) => {
+  const modeRowBtns = SUB_MODES.map(([code, labelFa, labelEn]) => {
     const lbl = fa ? labelFa : labelEn;
     return {
       text: activeMode === code ? `✓ ${lbl}` : lbl,
@@ -223,7 +225,7 @@ export function subKeyboard(lang, { cc = 'ALL', isp = 'ALL', mode = 'all', profi
     };
   });
 
-  const rows = [modeRow, ccRow1, ccRow2, ispRow];
+  const rows = [modeRowBtns.slice(0, 3), modeRowBtns.slice(3), ccRow1, ccRow2, ispRow];
 
   if (profiles.length > 0) {
     const profRow = profiles.map((p, idx) => ({

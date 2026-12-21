@@ -375,6 +375,26 @@ async function testProxyCurl(port, url, timeoutSec) {
   }
 }
 
+async function testProxyDownload(port, url, timeoutSec) {
+  try {
+    const { stdout } = await execFileAsync('curl', [
+      '-sS', '-o', os.platform() === 'win32' ? 'NUL' : '/dev/null',
+      '-w', '%{http_code} %{size_download} %{time_total}',
+      '--max-time', String(timeoutSec),
+      '-x', `http://127.0.0.1:${port}`,
+      url,
+    ], { timeout: (timeoutSec + 2) * 1000 });
+    const parts = stdout.trim().split(' ');
+    return {
+      code: Number(parts[0] || 0),
+      bytes: Number(parts[1] || 0),
+      timeMs: Math.round(Number(parts[2] || 0) * 1000),
+    };
+  } catch {
+    return { code: 0, bytes: 0, timeMs: 9999 };
+  }
+}
+
 async function testBatchWithXray(xrayBin, batch, basePort = 18000) {
   const inbounds = [];
   const outbounds = [];
@@ -449,6 +469,13 @@ async function testBatchWithXray(xrayBin, batch, basePort = 18000) {
     await Promise.all(entries.map(async ({ item, port }) => {
       const web = await testProxyCurl(port, 'https://www.google.com/generate_204', 6);
       if (web.code !== 204) return;
+      const yt = await testProxyCurl(port, 'https://www.youtube.com/generate_204', 6);
+      const passYt = yt.code === 204;
+      let passThroughput = false;
+      if (passYt) {
+        const dl = await testProxyDownload(port, 'https://speed.cloudflare.com/__down?bytes=65536', 8);
+        passThroughput = dl.code === 200 && dl.bytes >= 32768;
+      }
       const gem = await testProxyCurl(port, 'https://gemini.google.com/app', 7);
       const gemBlocked = /unsupported|unavailable|country|faq|signin/i.test(gem.redir) && gem.code === 302 && gem.redir.includes('unsupported');
       const passAi = (gem.code === 200 || ((gem.code === 301 || gem.code === 302) && !gemBlocked)) && !/unsupported|unavailable/i.test(gem.redir);
@@ -456,6 +483,8 @@ async function testBatchWithXray(xrayBin, batch, basePort = 18000) {
         ...item,
         latencyMs: web.timeMs,
         passWeb: true,
+        passYt,
+        passThroughput,
         passAi,
       });
     }));
@@ -500,6 +529,14 @@ async function main() {
   testedResults.sort((a, b) => a.latencyMs - b.latencyMs);
 
   const aiUris = testedResults.filter((x) => x.passAi).map((x) => x.uri).slice(0, 150);
+  const testedStrict = testedResults
+    .filter((x) => x.passYt && x.passThroughput)
+    .map((x) => x.uri);
+  const testedUris = Array.from(new Set([
+    ...testedResults.filter((x) => x.passYt && x.passThroughput && x.passAi).map((x) => x.uri),
+    ...testedStrict,
+    ...aiUris,
+  ])).slice(0, 150);
   const webUris = [
     ...testedResults.map((x) => x.uri),
     ...hy2Items.map((x) => x.uri),
@@ -514,6 +551,7 @@ async function main() {
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, 'ai.b64'), toB64(aiUris.join('\n')));
+  fs.writeFileSync(path.join(OUT_DIR, 'tested.b64'), toB64(testedUris.join('\n')));
   fs.writeFileSync(path.join(OUT_DIR, 'web.b64'), toB64(webUris.join('\n')));
   fs.writeFileSync(path.join(OUT_DIR, 'call.b64'), toB64(callDedup.join('\n')));
   fs.writeFileSync(path.join(OUT_DIR, 'all.b64'), toB64(allDedup.join('\n')));
@@ -523,10 +561,13 @@ async function main() {
     unique_deduped: deduped.length,
     xray_tested: xrayCandidates.length,
     passed_web: testedResults.length,
+    passed_yt_throughput: testedStrict.length,
     passed_ai: aiUris.length,
+    tested_only: testedUris.length,
     hy2_kept: hy2Items.length,
     counts: {
       ai: aiUris.length,
+      tested: testedUris.length,
       web: webUris.length,
       call: callDedup.length,
       all: allDedup.length,
