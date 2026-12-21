@@ -532,10 +532,54 @@ async function main() {
   const testedStrict = testedResults
     .filter((x) => x.passYt && x.passThroughput)
     .map((x) => x.uri);
+
+  // Build MCI/DPI-resilient diverse tested.b64:
+  // - Exclude plain Shadowsocks (heavily blocked on MCI)
+  // - Drop garbage fake SNIs and cap cloudflare.com SNI on Reality to 3
+  // - Mix clean VLESS Reality, VLESS WS/gRPC/xhttp+TLS, Trojan TLS, VMess TLS, and Hysteria2
+  const BAD_SNI_RE = /(?:fuck\.|rkn|localhost|127\.0\.0\.1)/i;
+  const extractSni = (uri) => {
+    const m = /[?&]sni=([^&#]+)/i.exec(uri);
+    return m ? decodeURIComponent(m[1]).toLowerCase() : '';
+  };
+  const modernTested = testedResults.filter((x) => {
+    if (x.proto === 'SS') return false;
+    if (!x.passYt || !x.passThroughput) return false;
+    const sni = extractSni(x.uri);
+    if (sni && BAD_SNI_RE.test(sni)) return false;
+    return true;
+  });
+
+  let cfRealityCount = 0;
+  const vlessReality = [];
+  const vlessTlsOther = [];
+  const trojanList = [];
+  const vmessList = [];
+  for (const x of modernTested) {
+    const lower = x.uri.toLowerCase();
+    if (x.proto === 'VLESS') {
+      if (lower.includes('security=reality')) {
+        const sni = extractSni(x.uri);
+        if (sni === 'cloudflare.com' || sni === 'www.cloudflare.com') {
+          if (cfRealityCount >= 3) continue;
+          cfRealityCount += 1;
+        }
+        if (vlessReality.length < 60) vlessReality.push(x.uri);
+      } else if (vlessTlsOther.length < 40) {
+        vlessTlsOther.push(x.uri);
+      }
+    } else if (x.proto === 'TROJAN' && trojanList.length < 25) {
+      trojanList.push(x.uri);
+    } else if (x.proto === 'VMESS' && vmessList.length < 20) {
+      vmessList.push(x.uri);
+    }
+  }
   const testedUris = Array.from(new Set([
-    ...testedResults.filter((x) => x.passYt && x.passThroughput && x.passAi).map((x) => x.uri),
-    ...testedStrict,
-    ...aiUris,
+    ...vlessReality,
+    ...vlessTlsOther,
+    ...trojanList,
+    ...hy2Items.slice(0, 25).map((x) => x.uri),
+    ...vmessList,
   ])).slice(0, 150);
   const webUris = [
     ...testedResults.map((x) => x.uri),
