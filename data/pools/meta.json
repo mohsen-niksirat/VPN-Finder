@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-22T13:35:56.883Z",
-  "total_fetched": 1819,
-  "unique_deduped": 1225,
+  "updated_at": "2026-12-22T20:14:14.582Z",
+  "total_fetched": 2506,
+  "unique_deduped": 1696,
   "xray_tested": 400,
-  "passed_web": 198,
-  "passed_yt_throughput": 192,
-  "passed_ai": 150,
-  "tested_only": 65,
+  "passed_web": 0,
+  "passed_yt_throughput": 0,
+  "passed_ai": 0,
+  "tested_only": 25,
   "hy2_kept": 40,
   "counts": {
-    "ai": 150,
-    "tested": 65,
-    "web": 238,
-    "call": 200,
-    "all": 238
+    "ai": 0,
+    "tested": 25,
+    "web": 40,
+    "call": 40,
+    "all": 40
   }
 }
