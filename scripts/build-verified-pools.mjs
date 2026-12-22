@@ -55,6 +55,16 @@ const FEEDS = [
   { name: 'PattN-Top100', url: 'https://raw.githubusercontent.com/mani-moh/pattn/master/subs/top100.txt', b64: false, limit: 60, verified: true },
   { name: 'PattN-Lite500', url: 'https://raw.githubusercontent.com/mani-moh/pattn/master/subs/lite500.txt', b64: false, limit: 100, verified: true },
   { name: 'Lantern-Sub', url: 'https://lantern-sub.moohm33ab-mhbi.workers.dev/sub', b64: false, limit: 20, verified: true },
+  { name: 'TGParse-VLESS', url: 'https://raw.githubusercontent.com/Surfboardv2ray/TGParse/main/splitted/vless', b64: true, limit: 80, verified: false },
+  { name: 'HosseinKoofi-IR', url: 'https://raw.githubusercontent.com/HosseinKoofi/GO_V2rayCollector/main/mixed_iran.txt', b64: false, limit: 80, verified: false },
+  { name: '10ium-V2Hub3', url: 'https://raw.githubusercontent.com/10ium/V2Hub3/main/merged_base64', b64: true, limit: 80, verified: false },
+  { name: '10ium-IR', url: 'https://raw.githubusercontent.com/10ium/base64-encoder/main/encoded/10ium_mixed_iran.txt', b64: true, limit: 80, verified: false },
+  { name: 'Argh94-HY2', url: 'https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Hysteria2.txt', b64: false, limit: 50, verified: false },
+  { name: 'Argh94-DE', url: 'https://raw.githubusercontent.com/Argh94/V2RayAutoConfig/refs/heads/main/configs/Germany.txt', b64: false, limit: 80, verified: false },
+  { name: 'kobabi', url: 'https://raw.githubusercontent.com/liketolivefree/kobabi/main/sub.txt', b64: false, limit: 60, verified: false },
+  { name: 'roosterkid', url: 'https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_BASE64.txt', b64: true, limit: 40, verified: false },
+  { name: 'MhdiTaheri', url: 'https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector_Py/refs/heads/main/sub/Mix/mix.txt', b64: false, limit: 60, verified: false },
+  { name: 'ndsphonemy', url: 'https://raw.githubusercontent.com/ndsphonemy/proxy-sub/refs/heads/main/speed.txt', b64: false, limit: 60, verified: false },
 ];
 
 const NON_COUNTRY_CODES = new Set(['XX', 'WS', 'SS', 'IP', 'UP', 'OK', 'TX', 'RX', 'CF']);
