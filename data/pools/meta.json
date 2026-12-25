@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-25T05:02:02.420Z",
-  "total_fetched": 2495,
-  "unique_deduped": 1659,
+  "updated_at": "2026-12-25T13:08:26.390Z",
+  "total_fetched": 1701,
+  "unique_deduped": 1207,
   "xray_tested": 400,
   "passed_web": 0,
   "passed_yt_throughput": 0,
