@@ -1,37 +1,37 @@
 {
   "snapshot_version": 2,
-  "generated_at": "2026-12-28T02:26:41Z",
+  "generated_at": "2026-12-28T10:31:51Z",
   "protocol": "openvpn",
   "stats": {
     "data": {
-      "record_count": 683,
-      "fresh_count": 80,
-      "stale_count": 603,
-      "countries_count": 24,
+      "record_count": 647,
+      "fresh_count": 65,
+      "stale_count": 582,
+      "countries_count": 25,
       "protocols": [
         "openvpn"
       ],
       "protocol_record_counts": {
-        "openvpn": 683,
-        "vless": 15,
-        "trojan": 18,
-        "vmess": 149,
-        "shadowsocks": 228,
+        "openvpn": 647,
+        "vless": 10,
+        "trojan": 19,
+        "vmess": 140,
+        "shadowsocks": 243,
         "hysteria2": 2,
         "tuic": 0,
         "wireguard": 0,
         "ikev2": 0
       },
-      "distinct_country_count": 24
+      "distinct_country_count": 25
     },
-    "distinct_country_count": 24,
+    "distinct_country_count": 25,
     "meta": {
       "schema_version": "1.1",
-      "dataset_version": "20261228T022641Z-238959e5e7d7",
-      "snapshot_id": "84fe0e22096fd3cf",
-      "generated_at": "2026-12-28T02:26:41Z",
-      "expires_at": "2026-12-28T02:41:41Z",
-      "protocol_dataset_version": "20261228T022955Z-89132e6e8211"
+      "dataset_version": "20261228T103151Z-5f4498ec6a4e",
+      "snapshot_id": "5970c851fa8e88b2",
+      "generated_at": "2026-12-28T10:31:51Z",
+      "expires_at": "2026-12-28T10:46:51Z",
+      "protocol_dataset_version": "20261228T103951Z-5f8cb6ee6c75"
     },
     "links": {
       "self": "https://publicvpnlist.com/api/v1/stats",
@@ -42,8 +42,8 @@
       "hit": false,
       "revalidated": false,
       "stale": false,
-      "fetched_at": 1798425233,
-      "etag": "\"ff0ef16c57690fe9656c2d56399347d0454e731c9e30483395c6a64f58278c24\""
+      "fetched_at": 1798454423,
+      "etag": "\"5f06d7841f9a7872799f03a5d0e3bf76eb545add9dd884dd3d80a83be6619dd1\""
     }
   },
   "protocols": {
@@ -54,31 +54,30 @@
           "tcp",
           "udp"
         ],
-        "record_count": 683,
+        "record_count": 647,
         "documentation_url": "https://publicvpnlist.com/api/protocols/openvpn/",
-        "median_speed_mbps": 2.42,
-        "measured_count": 190
+        "median_speed_mbps": 1.94,
+        "measured_count": 194
       },
       {
         "protocol": "vless",
         "transports": [
-          "tcp",
-          "websocket"
+          "tcp"
         ],
-        "record_count": 15,
+        "record_count": 10,
         "documentation_url": "https://publicvpnlist.com/api/protocols/vless/",
-        "median_speed_mbps": 3.34,
-        "measured_count": 11
+        "median_speed_mbps": 2.76,
+        "measured_count": 7
       },
       {
         "protocol": "trojan",
         "transports": [
           "websocket"
         ],
-        "record_count": 18,
+        "record_count": 19,
         "documentation_url": "https://publicvpnlist.com/api/protocols/trojan/",
-        "median_speed_mbps": 7.11,
-        "measured_count": 17
+        "median_speed_mbps": 7.09,
+        "measured_count": 18
       },
       {
         "protocol": "vmess",
@@ -86,20 +85,20 @@
           "tcp",
           "websocket"
         ],
-        "record_count": 149,
+        "record_count": 140,
         "documentation_url": "https://publicvpnlist.com/api/protocols/vmess/",
-        "median_speed_mbps": 3.39,
-        "measured_count": 131
+        "median_speed_mbps": 3.63,
+        "measured_count": 122
       },
       {
         "protocol": "shadowsocks",
         "transports": [
           "tcp"
         ],
-        "record_count": 228,
+        "record_count": 243,
         "documentation_url": "https://publicvpnlist.com/api/protocols/shadowsocks/",
-        "median_speed_mbps": 4.35,
-        "measured_count": 183
+        "median_speed_mbps": 4.53,
+        "measured_count": 178
       },
       {
         "protocol": "hysteria2",
@@ -138,11 +137,11 @@
     ],
     "meta": {
       "schema_version": "1.1",
-      "dataset_version": "20261228T022641Z-238959e5e7d7",
-      "snapshot_id": "84fe0e22096fd3cf",
-      "generated_at": "2026-12-28T02:26:41Z",
-      "expires_at": "2026-12-28T02:41:41Z",
-      "protocol_dataset_version": "20261228T022955Z-89132e6e8211",
+      "dataset_version": "20261228T103151Z-5f4498ec6a4e",
+      "snapshot_id": "5970c851fa8e88b2",
+      "generated_at": "2026-12-28T10:31:51Z",
+      "expires_at": "2026-12-28T10:46:51Z",
+      "protocol_dataset_version": "20261228T103951Z-5f8cb6ee6c75",
       "total": 9
     },
     "links": {
@@ -154,8 +153,8 @@
       "hit": false,
       "revalidated": false,
       "stale": false,
-      "fetched_at": 1798425233,
-      "etag": "W/\"a61a4dc2ce155094ada4e1aa66dfeaae362fc2cc24bc680602931d205554a022\""
+      "fetched_at": 1798454423,
+      "etag": "W/\"2f7353a7a2e737a2800a127a0c236865ea27ac2845fe2e131195d18cf43f2c17\""
     }
   },
   "countries": {
@@ -233,16 +232,21 @@
       {
         "country_code": "JP",
         "country_name": "Japan",
-        "record_count": 348
+        "record_count": 322
       },
       {
         "country_code": "KR",
         "country_name": "South Korea",
-        "record_count": 268
+        "record_count": 258
       },
       {
         "country_code": "LT",
         "country_name": "Lithuania",
+        "record_count": 1
+      },
+      {
+        "country_code": "MM",
+        "country_name": "Myanmar",
         "record_count": 1
       },
       {
@@ -256,14 +260,14 @@
         "record_count": 1
       },
       {
-        "country_code": "PL",
-        "country_name": "Poland",
-        "record_count": 1
-      },
-      {
         "country_code": "RU",
         "country_name": "Russia",
         "record_count": 9
+      },
+      {
+        "country_code": "TH",
+        "country_name": "Thailand",
+        "record_count": 1
       },
       {
         "country_code": "UA",
@@ -273,7 +277,7 @@
       {
         "country_code": "US",
         "country_name": "USA",
-        "record_count": 28
+        "record_count": 27
       },
       {
         "country_code": "VN",
@@ -283,12 +287,12 @@
     ],
     "meta": {
       "schema_version": "1.1",
-      "dataset_version": "20261228T022641Z-238959e5e7d7",
-      "snapshot_id": "84fe0e22096fd3cf",
-      "generated_at": "2026-12-28T02:26:41Z",
-      "expires_at": "2026-12-28T02:41:41Z",
-      "protocol_dataset_version": "20261228T022955Z-89132e6e8211",
-      "total": 24
+      "dataset_version": "20261228T103151Z-5f4498ec6a4e",
+      "snapshot_id": "5970c851fa8e88b2",
+      "generated_at": "2026-12-28T10:31:51Z",
+      "expires_at": "2026-12-28T10:46:51Z",
+      "protocol_dataset_version": "20261228T103951Z-5f8cb6ee6c75",
+      "total": 25
     },
     "links": {
       "self": "https://publicvpnlist.com/api/v1/countries",
@@ -299,8 +303,8 @@
       "hit": false,
       "revalidated": false,
       "stale": false,
-      "fetched_at": 1798425233,
-      "etag": "W/\"ae9b9768ef01160b2916b9ddfa53e93f1ae7d92243c6d1216b21dad1f2dd0a0d\""
+      "fetched_at": 1798454423,
+      "etag": "W/\"b4debc21dc239f33f7409ab96e1aae88e72ab6e18012119ff62a40abdb37f43d\""
     }
   },
   "countries_by_protocol": {
@@ -379,16 +383,21 @@
         {
           "country_code": "JP",
           "country_name": "Japan",
-          "record_count": 348
+          "record_count": 322
         },
         {
           "country_code": "KR",
           "country_name": "South Korea",
-          "record_count": 268
+          "record_count": 258
         },
         {
           "country_code": "LT",
           "country_name": "Lithuania",
+          "record_count": 1
+        },
+        {
+          "country_code": "MM",
+          "country_name": "Myanmar",
           "record_count": 1
         },
         {
@@ -402,14 +411,14 @@
           "record_count": 1
         },
         {
-          "country_code": "PL",
-          "country_name": "Poland",
-          "record_count": 1
-        },
-        {
           "country_code": "RU",
           "country_name": "Russia",
           "record_count": 9
+        },
+        {
+          "country_code": "TH",
+          "country_name": "Thailand",
+          "record_count": 1
         },
         {
           "country_code": "UA",
@@ -419,7 +428,7 @@
         {
           "country_code": "US",
           "country_name": "USA",
-          "record_count": 28
+          "record_count": 27
         },
         {
           "country_code": "VN",
@@ -429,12 +438,12 @@
       ],
       "meta": {
         "schema_version": "1.1",
-        "dataset_version": "20261228T022641Z-238959e5e7d7",
-        "snapshot_id": "84fe0e22096fd3cf",
-        "generated_at": "2026-12-28T02:26:41Z",
-        "expires_at": "2026-12-28T02:41:41Z",
-        "protocol_dataset_version": "20261228T022955Z-89132e6e8211",
-        "total": 24
+        "dataset_version": "20261228T103151Z-5f4498ec6a4e",
+        "snapshot_id": "5970c851fa8e88b2",
+        "generated_at": "2026-12-28T10:31:51Z",
+        "expires_at": "2026-12-28T10:46:51Z",
+        "protocol_dataset_version": "20261228T103951Z-5f8cb6ee6c75",
+        "total": 25
       },
       "links": {
         "self": "https://publicvpnlist.com/api/v1/countries",
@@ -445,8 +454,8 @@
         "hit": true,
         "revalidated": false,
         "stale": false,
-        "fetched_at": 1798425233,
-        "etag": "W/\"ae9b9768ef01160b2916b9ddfa53e93f1ae7d92243c6d1216b21dad1f2dd0a0d\""
+        "fetched_at": 1798454423,
+        "etag": "W/\"b4debc21dc239f33f7409ab96e1aae88e72ab6e18012119ff62a40abdb37f43d\""
       }
     },
     "shadowsocks": {
@@ -520,11 +529,11 @@
       "data": [],
       "meta": {
         "schema_version": "1.0.0",
-        "dataset_version": "20261228T022955Z-89132e6e8211",
-        "snapshot_id": "protocol-20261228T022955Z-89132e6e8211",
-        "generated_at": "2026-12-28T02:29:55Z",
-        "expires_at": "2026-12-28T02:44:55Z",
-        "protocol_dataset_version": "20261228T022955Z-89132e6e8211",
+        "dataset_version": "20261228T103951Z-5f8cb6ee6c75",
+        "snapshot_id": "protocol-20261228T103951Z-5f8cb6ee6c75",
+        "generated_at": "2026-12-28T10:39:51Z",
+        "expires_at": "2026-12-28T10:54:51Z",
+        "protocol_dataset_version": "20261228T103951Z-5f8cb6ee6c75",
         "total": 0,
         "page": 1,
         "per_page": 20,
@@ -541,77 +550,19 @@
         "hit": false,
         "revalidated": false,
         "stale": false,
-        "fetched_at": 1798425234,
-        "etag": "\"9e1b4205dab08b7a6c40bcb7f61cd4ffebbbe3a40aef0f9b7a6c7a7bcf25c4eb\""
-      }
-    },
-    "shadowsocks": {
-      "data": [],
-      "meta": {
-        "schema_version": "1.0.0",
-        "dataset_version": "20261228T022955Z-89132e6e8211",
-        "snapshot_id": "protocol-20261228T022955Z-89132e6e8211",
-        "generated_at": "2026-12-28T02:29:55Z",
-        "expires_at": "2026-12-28T02:44:55Z",
-        "protocol_dataset_version": "20261228T022955Z-89132e6e8211",
-        "total": 0,
-        "page": 1,
-        "per_page": 20,
-        "pages": 0
-      },
-      "links": {
-        "self": "https://publicvpnlist.com/api/v1/servers?fields=id%2Ccountry_code%2Ccountry_name%2Ccity%2Cexit_ip%2Cprotocol%2Ctransport%2Cport%2Cspeed_mbps%2Clatency_ms%2Ctechnical_quality_score%2Cscore_label%2Clast_checked_at%2Cfirst_seen_at%2Cfreshness_status%2Cuptime_percent_7d%2Csource_name%2Crisk_flags%2Cv2rayng_url%2Cconnection_info_url%2Cconfig_download_url%2Cserver_page_url&fresh_within=259200&order=desc&page=1&per_page=20&protocol=shadowsocks&sort=last_checked&status=online",
-        "next": null,
-        "prev": null,
-        "documentation": "https://publicvpnlist.com/api/"
-      },
-      "_cache": {
-        "key": "servers_v2?protocol=shadowsocks&status=online&fresh_within=259200&sort=last_checked&order=desc&page=1&per_page=20&fields=id,country_code,country_name,city,exit_ip,protocol,transport,port,speed_mbps,latency_ms,technical_quality_score,score_label,last_checked_at,first_seen_at,freshness_status,uptime_percent_7d,source_name,risk_flags,v2rayng_url,connection_info_url,config_download_url,server_page_url",
-        "hit": false,
-        "revalidated": false,
-        "stale": false,
-        "fetched_at": 1798425234,
-        "etag": "\"1f0e16306b2b43e52d2cc5caffdbb7f633f8eab65f0b489a635bd1e7680c3b33\""
-      }
-    },
-    "vmess": {
-      "data": [],
-      "meta": {
-        "schema_version": "1.0.0",
-        "dataset_version": "20261228T022955Z-89132e6e8211",
-        "snapshot_id": "protocol-20261228T022955Z-89132e6e8211",
-        "generated_at": "2026-12-28T02:29:55Z",
-        "expires_at": "2026-12-28T02:44:55Z",
-        "protocol_dataset_version": "20261228T022955Z-89132e6e8211",
-        "total": 0,
-        "page": 1,
-        "per_page": 20,
-        "pages": 0
-      },
-      "links": {
-        "self": "https://publicvpnlist.com/api/v1/servers?fields=id%2Ccountry_code%2Ccountry_name%2Ccity%2Cexit_ip%2Cprotocol%2Ctransport%2Cport%2Cspeed_mbps%2Clatency_ms%2Ctechnical_quality_score%2Cscore_label%2Clast_checked_at%2Cfirst_seen_at%2Cfreshness_status%2Cuptime_percent_7d%2Csource_name%2Crisk_flags%2Cv2rayng_url%2Cconnection_info_url%2Cconfig_download_url%2Cserver_page_url&fresh_within=259200&order=desc&page=1&per_page=20&protocol=vmess&sort=last_checked&status=online",
-        "next": null,
-        "prev": null,
-        "documentation": "https://publicvpnlist.com/api/"
-      },
-      "_cache": {
-        "key": "servers_v2?protocol=vmess&status=online&fresh_within=259200&sort=last_checked&order=desc&page=1&per_page=20&fields=id,country_code,country_name,city,exit_ip,protocol,transport,port,speed_mbps,latency_ms,technical_quality_score,score_label,last_checked_at,first_seen_at,freshness_status,uptime_percent_7d,source_name,risk_flags,v2rayng_url,connection_info_url,config_download_url,server_page_url",
-        "hit": false,
-        "revalidated": false,
-        "stale": false,
-        "fetched_at": 1798425234,
-        "etag": "\"362a724d23fc0b62ee6fccf069c0f5a3ae66dcaa9eccf16e72f7a82994c3bb50\""
+        "fetched_at": 1798454424,
+        "etag": "\"28f03aacababe591ee673426376786f9da145e6b711b0fdd89c9bf92f9ed5093\""
       }
     },
     "vless": {
       "data": [],
       "meta": {
         "schema_version": "1.0.0",
-        "dataset_version": "20261228T022955Z-89132e6e8211",
-        "snapshot_id": "protocol-20261228T022955Z-89132e6e8211",
-        "generated_at": "2026-12-28T02:29:55Z",
-        "expires_at": "2026-12-28T02:44:55Z",
-        "protocol_dataset_version": "20261228T022955Z-89132e6e8211",
+        "dataset_version": "20261228T103951Z-5f8cb6ee6c75",
+        "snapshot_id": "protocol-20261228T103951Z-5f8cb6ee6c75",
+        "generated_at": "2026-12-28T10:39:51Z",
+        "expires_at": "2026-12-28T10:54:51Z",
+        "protocol_dataset_version": "20261228T103951Z-5f8cb6ee6c75",
         "total": 0,
         "page": 1,
         "per_page": 20,
@@ -628,37 +579,66 @@
         "hit": false,
         "revalidated": false,
         "stale": false,
-        "fetched_at": 1798425234,
-        "etag": "\"6d4a29575ddd49863fc7174c725909018fe15606d0d8851f5e00f4d9b3d1f91b\""
+        "fetched_at": 1798454424,
+        "etag": "\"8daa7c457da3e883b37ef10b594f18f636cf7cce62500f852fe7451edb489d14\""
       }
     },
-    "hysteria2": {
+    "vmess": {
       "data": [],
       "meta": {
         "schema_version": "1.0.0",
-        "dataset_version": "20261228T022955Z-89132e6e8211",
-        "snapshot_id": "protocol-20261228T022955Z-89132e6e8211",
-        "generated_at": "2026-12-28T02:29:55Z",
-        "expires_at": "2026-12-28T02:44:55Z",
-        "protocol_dataset_version": "20261228T022955Z-89132e6e8211",
+        "dataset_version": "20261228T103951Z-5f8cb6ee6c75",
+        "snapshot_id": "protocol-20261228T103951Z-5f8cb6ee6c75",
+        "generated_at": "2026-12-28T10:39:51Z",
+        "expires_at": "2026-12-28T10:54:51Z",
+        "protocol_dataset_version": "20261228T103951Z-5f8cb6ee6c75",
         "total": 0,
         "page": 1,
         "per_page": 20,
         "pages": 0
       },
       "links": {
-        "self": "https://publicvpnlist.com/api/v1/servers?fields=id%2Ccountry_code%2Ccountry_name%2Ccity%2Cexit_ip%2Cprotocol%2Ctransport%2Cport%2Cspeed_mbps%2Clatency_ms%2Ctechnical_quality_score%2Cscore_label%2Clast_checked_at%2Cfirst_seen_at%2Cfreshness_status%2Cuptime_percent_7d%2Csource_name%2Crisk_flags%2Cv2rayng_url%2Cconnection_info_url%2Cconfig_download_url%2Cserver_page_url&fresh_within=259200&order=desc&page=1&per_page=20&protocol=hysteria2&sort=last_checked&status=online",
+        "self": "https://publicvpnlist.com/api/v1/servers?fields=id%2Ccountry_code%2Ccountry_name%2Ccity%2Cexit_ip%2Cprotocol%2Ctransport%2Cport%2Cspeed_mbps%2Clatency_ms%2Ctechnical_quality_score%2Cscore_label%2Clast_checked_at%2Cfirst_seen_at%2Cfreshness_status%2Cuptime_percent_7d%2Csource_name%2Crisk_flags%2Cv2rayng_url%2Cconnection_info_url%2Cconfig_download_url%2Cserver_page_url&fresh_within=259200&order=desc&page=1&per_page=20&protocol=vmess&sort=last_checked&status=online",
         "next": null,
         "prev": null,
         "documentation": "https://publicvpnlist.com/api/"
       },
       "_cache": {
-        "key": "servers_v2?protocol=hysteria2&status=online&fresh_within=259200&sort=last_checked&order=desc&page=1&per_page=20&fields=id,country_code,country_name,city,exit_ip,protocol,transport,port,speed_mbps,latency_ms,technical_quality_score,score_label,last_checked_at,first_seen_at,freshness_status,uptime_percent_7d,source_name,risk_flags,v2rayng_url,connection_info_url,config_download_url,server_page_url",
+        "key": "servers_v2?protocol=vmess&status=online&fresh_within=259200&sort=last_checked&order=desc&page=1&per_page=20&fields=id,country_code,country_name,city,exit_ip,protocol,transport,port,speed_mbps,latency_ms,technical_quality_score,score_label,last_checked_at,first_seen_at,freshness_status,uptime_percent_7d,source_name,risk_flags,v2rayng_url,connection_info_url,config_download_url,server_page_url",
         "hit": false,
         "revalidated": false,
         "stale": false,
-        "fetched_at": 1798425234,
-        "etag": "\"f28766f2bac901aea9458f5ec268401649fb06500ff81803e659ee07e7c1b4fd\""
+        "fetched_at": 1798454424,
+        "etag": "\"a5ea709b84aa9e61e695945424f145188171354acf0b88a8c5c3ad9f3433addb\""
+      }
+    },
+    "shadowsocks": {
+      "data": [],
+      "meta": {
+        "schema_version": "1.0.0",
+        "dataset_version": "20261228T103951Z-5f8cb6ee6c75",
+        "snapshot_id": "protocol-20261228T103951Z-5f8cb6ee6c75",
+        "generated_at": "2026-12-28T10:39:51Z",
+        "expires_at": "2026-12-28T10:54:51Z",
+        "protocol_dataset_version": "20261228T103951Z-5f8cb6ee6c75",
+        "total": 0,
+        "page": 1,
+        "per_page": 20,
+        "pages": 0
+      },
+      "links": {
+        "self": "https://publicvpnlist.com/api/v1/servers?fields=id%2Ccountry_code%2Ccountry_name%2Ccity%2Cexit_ip%2Cprotocol%2Ctransport%2Cport%2Cspeed_mbps%2Clatency_ms%2Ctechnical_quality_score%2Cscore_label%2Clast_checked_at%2Cfirst_seen_at%2Cfreshness_status%2Cuptime_percent_7d%2Csource_name%2Crisk_flags%2Cv2rayng_url%2Cconnection_info_url%2Cconfig_download_url%2Cserver_page_url&fresh_within=259200&order=desc&page=1&per_page=20&protocol=shadowsocks&sort=last_checked&status=online",
+        "next": null,
+        "prev": null,
+        "documentation": "https://publicvpnlist.com/api/"
+      },
+      "_cache": {
+        "key": "servers_v2?protocol=shadowsocks&status=online&fresh_within=259200&sort=last_checked&order=desc&page=1&per_page=20&fields=id,country_code,country_name,city,exit_ip,protocol,transport,port,speed_mbps,latency_ms,technical_quality_score,score_label,last_checked_at,first_seen_at,freshness_status,uptime_percent_7d,source_name,risk_flags,v2rayng_url,connection_info_url,config_download_url,server_page_url",
+        "hit": false,
+        "revalidated": false,
+        "stale": false,
+        "fetched_at": 1798454424,
+        "etag": "\"dbb54012d424de0071ac04462cb9766d3152a1a5a91ecc6b04c873056a3d8f2c\""
       }
     },
     "openvpn": {
@@ -674,7 +654,7 @@
           "speed_mbps": 4.97,
           "latency_ms": 114,
           "uptime_percent_7d": null,
-          "technical_quality_score": 58,
+          "technical_quality_score": 57,
           "score_label": "Limited",
           "last_checked_at": "2026-12-27T12:11:04Z",
           "first_seen_at": "2026-08-13T23:05:03Z",
@@ -701,13 +681,40 @@
           "speed_mbps": 5.16,
           "latency_ms": 108,
           "uptime_percent_7d": null,
-          "technical_quality_score": 57,
+          "technical_quality_score": 56,
           "score_label": "Limited",
           "last_checked_at": "2026-12-27T16:19:24Z",
           "first_seen_at": "2026-08-12T03:35:15Z",
           "freshness_status": "recent",
           "source_name": "IPSpeed",
           "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_5f86c7fa99c2754282731378",
+          "config_download_url": null,
+          "risk_flags": [
+            "third_party_server",
+            "privacy_not_assessed",
+            "state_may_change"
+          ],
+          "v2rayng_url": null,
+          "connection_info_url": null
+        },
+        {
+          "id": "pvl_101f5adf6eaed3f6da572c9d",
+          "country_code": "ES",
+          "country_name": "Spain",
+          "city": null,
+          "protocol": "openvpn",
+          "transport": "tcp",
+          "port": 1591,
+          "speed_mbps": 7.08,
+          "latency_ms": 122,
+          "uptime_percent_7d": null,
+          "technical_quality_score": 55,
+          "score_label": "Limited",
+          "last_checked_at": "2026-12-28T09:45:18Z",
+          "first_seen_at": "2026-08-14T21:35:44Z",
+          "freshness_status": "fresh",
+          "source_name": "AutoOVPN",
+          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_101f5adf6eaed3f6da572c9d",
           "config_download_url": null,
           "risk_flags": [
             "third_party_server",
@@ -755,40 +762,13 @@
           "speed_mbps": 7.41,
           "latency_ms": 122,
           "uptime_percent_7d": null,
-          "technical_quality_score": 52,
+          "technical_quality_score": 51,
           "score_label": "Limited",
           "last_checked_at": "2026-12-27T21:45:23Z",
           "first_seen_at": "2026-08-24T23:06:05Z",
           "freshness_status": "recent",
           "source_name": "AutoOVPN",
           "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_fc03b369ad17ea17bc4516fc",
-          "config_download_url": null,
-          "risk_flags": [
-            "third_party_server",
-            "privacy_not_assessed",
-            "state_may_change"
-          ],
-          "v2rayng_url": null,
-          "connection_info_url": null
-        },
-        {
-          "id": "pvl_101f5adf6eaed3f6da572c9d",
-          "country_code": "ES",
-          "country_name": "Spain",
-          "city": null,
-          "protocol": "openvpn",
-          "transport": "tcp",
-          "port": 1591,
-          "speed_mbps": 5.98,
-          "latency_ms": 130,
-          "uptime_percent_7d": null,
-          "technical_quality_score": 51,
-          "score_label": "Limited",
-          "last_checked_at": "2026-12-27T10:45:05Z",
-          "first_seen_at": "2026-08-14T21:35:44Z",
-          "freshness_status": "recent",
-          "source_name": "AutoOVPN",
-          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_101f5adf6eaed3f6da572c9d",
           "config_download_url": null,
           "risk_flags": [
             "third_party_server",
@@ -809,13 +789,40 @@
           "speed_mbps": 0.48,
           "latency_ms": 160,
           "uptime_percent_7d": null,
-          "technical_quality_score": 51,
+          "technical_quality_score": 50,
           "score_label": "Limited",
           "last_checked_at": "2026-12-27T18:57:06Z",
           "first_seen_at": "2026-06-08T13:48:51Z",
           "freshness_status": "recent",
           "source_name": "VPNGate",
           "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_9ea11e464eec77c138427ca1",
+          "config_download_url": null,
+          "risk_flags": [
+            "third_party_server",
+            "privacy_not_assessed",
+            "state_may_change"
+          ],
+          "v2rayng_url": null,
+          "connection_info_url": null
+        },
+        {
+          "id": "pvl_c73ed119a419a1b1f0c5b7ec",
+          "country_code": "KR",
+          "country_name": "South Korea",
+          "city": null,
+          "protocol": "openvpn",
+          "transport": "tcp",
+          "port": 995,
+          "speed_mbps": 3.32,
+          "latency_ms": 205,
+          "uptime_percent_7d": null,
+          "technical_quality_score": 50,
+          "score_label": "Limited",
+          "last_checked_at": "2026-12-28T04:48:12Z",
+          "first_seen_at": "2026-08-17T16:36:10Z",
+          "freshness_status": "recent",
+          "source_name": "AutoOVPN",
+          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_c73ed119a419a1b1f0c5b7ec",
           "config_download_url": null,
           "risk_flags": [
             "third_party_server",
@@ -836,13 +843,40 @@
           "speed_mbps": 5.12,
           "latency_ms": 92,
           "uptime_percent_7d": null,
-          "technical_quality_score": 50,
-          "score_label": "Limited",
+          "technical_quality_score": 49,
+          "score_label": "Weak",
           "last_checked_at": "2026-12-27T11:53:26Z",
           "first_seen_at": "2026-07-08T11:34:46Z",
           "freshness_status": "recent",
           "source_name": "AutoOVPN",
           "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_06c6f381f15ef5175bef83f3",
+          "config_download_url": null,
+          "risk_flags": [
+            "third_party_server",
+            "privacy_not_assessed",
+            "state_may_change"
+          ],
+          "v2rayng_url": null,
+          "connection_info_url": null
+        },
+        {
+          "id": "pvl_2043c81348b58634ff472ef9",
+          "country_code": "GB",
+          "country_name": "UK",
+          "city": null,
+          "protocol": "openvpn",
+          "transport": "tcp",
+          "port": 1287,
+          "speed_mbps": 6.37,
+          "latency_ms": 123,
+          "uptime_percent_7d": null,
+          "technical_quality_score": 49,
+          "score_label": "Weak",
+          "last_checked_at": "2026-12-28T03:43:34Z",
+          "first_seen_at": "2026-08-12T17:34:56Z",
+          "freshness_status": "recent",
+          "source_name": "AutoOVPN",
+          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_2043c81348b58634ff472ef9",
           "config_download_url": null,
           "risk_flags": [
             "third_party_server",
@@ -863,8 +897,8 @@
           "speed_mbps": 3.73,
           "latency_ms": 129,
           "uptime_percent_7d": null,
-          "technical_quality_score": 50,
-          "score_label": "Limited",
+          "technical_quality_score": 49,
+          "score_label": "Weak",
           "last_checked_at": "2026-12-27T13:30:24Z",
           "first_seen_at": "2026-06-23T23:57:39Z",
           "freshness_status": "recent",
@@ -880,23 +914,23 @@
           "connection_info_url": null
         },
         {
-          "id": "pvl_9c64a5e24ee421d5e91e88a4",
-          "country_code": "GB",
-          "country_name": "UK",
+          "id": "pvl_b688078de93e392246242d6e",
+          "country_code": "KR",
+          "country_name": "South Korea",
           "city": null,
           "protocol": "openvpn",
           "transport": "tcp",
-          "port": 1538,
-          "speed_mbps": 1.41,
-          "latency_ms": 156,
+          "port": 1681,
+          "speed_mbps": 0.9,
+          "latency_ms": 217,
           "uptime_percent_7d": null,
-          "technical_quality_score": 50,
-          "score_label": "Limited",
-          "last_checked_at": "2026-12-27T15:36:58Z",
-          "first_seen_at": "2026-06-28T13:21:46Z",
+          "technical_quality_score": 49,
+          "score_label": "Weak",
+          "last_checked_at": "2026-12-28T06:59:50Z",
+          "first_seen_at": "2026-08-25T04:35:52Z",
           "freshness_status": "recent",
           "source_name": "AutoOVPN",
-          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_9c64a5e24ee421d5e91e88a4",
+          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_b688078de93e392246242d6e",
           "config_download_url": null,
           "risk_flags": [
             "third_party_server",
@@ -917,7 +951,7 @@
           "speed_mbps": 1.14,
           "latency_ms": 187,
           "uptime_percent_7d": null,
-          "technical_quality_score": 49,
+          "technical_quality_score": 48,
           "score_label": "Weak",
           "last_checked_at": "2026-12-27T16:56:36Z",
           "first_seen_at": "2026-08-20T15:07:07Z",
@@ -944,7 +978,7 @@
           "speed_mbps": 0.86,
           "latency_ms": 222,
           "uptime_percent_7d": null,
-          "technical_quality_score": 49,
+          "technical_quality_score": 48,
           "score_label": "Weak",
           "last_checked_at": "2026-12-28T00:23:41Z",
           "first_seen_at": "2026-05-22T01:34:38Z",
@@ -971,7 +1005,7 @@
           "speed_mbps": 4.74,
           "latency_ms": 204,
           "uptime_percent_7d": null,
-          "technical_quality_score": 49,
+          "technical_quality_score": 48,
           "score_label": "Weak",
           "last_checked_at": "2026-12-27T23:27:24Z",
           "first_seen_at": "2026-07-16T17:51:36Z",
@@ -988,23 +1022,50 @@
           "connection_info_url": null
         },
         {
-          "id": "pvl_a3c87e575bb7061afca2a3e6",
+          "id": "pvl_9c64a5e24ee421d5e91e88a4",
+          "country_code": "GB",
+          "country_name": "UK",
+          "city": null,
+          "protocol": "openvpn",
+          "transport": "tcp",
+          "port": 1538,
+          "speed_mbps": 1.41,
+          "latency_ms": 156,
+          "uptime_percent_7d": null,
+          "technical_quality_score": 48,
+          "score_label": "Weak",
+          "last_checked_at": "2026-12-27T15:36:58Z",
+          "first_seen_at": "2026-06-28T13:21:46Z",
+          "freshness_status": "recent",
+          "source_name": "AutoOVPN",
+          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_9c64a5e24ee421d5e91e88a4",
+          "config_download_url": null,
+          "risk_flags": [
+            "third_party_server",
+            "privacy_not_assessed",
+            "state_may_change"
+          ],
+          "v2rayng_url": null,
+          "connection_info_url": null
+        },
+        {
+          "id": "pvl_09191cb0140d41fd16dd62ac",
           "country_code": "KR",
           "country_name": "South Korea",
           "city": null,
           "protocol": "openvpn",
           "transport": "tcp",
-          "port": 1338,
-          "speed_mbps": 2.59,
-          "latency_ms": 220,
+          "port": 1815,
+          "speed_mbps": 1.33,
+          "latency_ms": 210,
           "uptime_percent_7d": null,
-          "technical_quality_score": 49,
+          "technical_quality_score": 47,
           "score_label": "Weak",
-          "last_checked_at": "2026-12-27T23:57:42Z",
-          "first_seen_at": "2026-05-25T00:26:03Z",
+          "last_checked_at": "2026-12-28T03:57:57Z",
+          "first_seen_at": "2026-07-07T15:05:08Z",
           "freshness_status": "recent",
-          "source_name": "AutoOVPN",
-          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_a3c87e575bb7061afca2a3e6",
+          "source_name": "VPNGate",
+          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_09191cb0140d41fd16dd62ac",
           "config_download_url": null,
           "risk_flags": [
             "third_party_server",
@@ -1025,7 +1086,7 @@
           "speed_mbps": 5.4,
           "latency_ms": 111,
           "uptime_percent_7d": null,
-          "technical_quality_score": 48,
+          "technical_quality_score": 47,
           "score_label": "Weak",
           "last_checked_at": "2026-12-27T12:57:29Z",
           "first_seen_at": "2026-08-28T18:05:40Z",
@@ -1042,23 +1103,23 @@
           "connection_info_url": null
         },
         {
-          "id": "pvl_c73ed119a419a1b1f0c5b7ec",
+          "id": "pvl_726b85f7c025f03e45cc4637",
           "country_code": "KR",
           "country_name": "South Korea",
           "city": null,
           "protocol": "openvpn",
           "transport": "tcp",
-          "port": 995,
-          "speed_mbps": 3.38,
-          "latency_ms": 202,
+          "port": 1729,
+          "speed_mbps": 4.25,
+          "latency_ms": 201,
           "uptime_percent_7d": null,
-          "technical_quality_score": 48,
+          "technical_quality_score": 47,
           "score_label": "Weak",
-          "last_checked_at": "2026-12-27T05:47:34Z",
-          "first_seen_at": "2026-08-17T16:36:10Z",
+          "last_checked_at": "2026-12-28T06:10:09Z",
+          "first_seen_at": "2026-06-18T19:06:41Z",
           "freshness_status": "recent",
           "source_name": "AutoOVPN",
-          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_c73ed119a419a1b1f0c5b7ec",
+          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_726b85f7c025f03e45cc4637",
           "config_download_url": null,
           "risk_flags": [
             "third_party_server",
@@ -1069,23 +1130,23 @@
           "connection_info_url": null
         },
         {
-          "id": "pvl_33de9a1891a6d44543fb76b7",
-          "country_code": "KR",
-          "country_name": "South Korea",
+          "id": "pvl_f265064c246e2d52331288fb",
+          "country_code": "RU",
+          "country_name": "Russia",
           "city": null,
           "protocol": "openvpn",
           "transport": "tcp",
-          "port": 1546,
-          "speed_mbps": 0.88,
-          "latency_ms": 231,
+          "port": 1922,
+          "speed_mbps": 2.62,
+          "latency_ms": 93,
           "uptime_percent_7d": null,
           "technical_quality_score": 46,
           "score_label": "Weak",
-          "last_checked_at": "2026-12-27T17:53:53Z",
-          "first_seen_at": "2026-06-08T10:02:21Z",
-          "freshness_status": "recent",
+          "last_checked_at": "2026-12-28T10:21:34Z",
+          "first_seen_at": "2026-08-13T16:36:07Z",
+          "freshness_status": "fresh",
           "source_name": "IPSpeed",
-          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_33de9a1891a6d44543fb76b7",
+          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_f265064c246e2d52331288fb",
           "config_download_url": null,
           "risk_flags": [
             "third_party_server",
@@ -1096,104 +1157,23 @@
           "connection_info_url": null
         },
         {
-          "id": "pvl_09191cb0140d41fd16dd62ac",
+          "id": "pvl_33a5dc0d5fde762698f85180",
           "country_code": "KR",
           "country_name": "South Korea",
           "city": null,
           "protocol": "openvpn",
           "transport": "tcp",
-          "port": 1815,
-          "speed_mbps": 3.55,
+          "port": 1346,
+          "speed_mbps": 3.33,
           "latency_ms": 210,
           "uptime_percent_7d": null,
           "technical_quality_score": 45,
           "score_label": "Weak",
-          "last_checked_at": "2026-12-27T04:56:51Z",
-          "first_seen_at": "2026-07-07T15:05:08Z",
-          "freshness_status": "recent",
-          "source_name": "VPNGate",
-          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_09191cb0140d41fd16dd62ac",
-          "config_download_url": null,
-          "risk_flags": [
-            "third_party_server",
-            "privacy_not_assessed",
-            "state_may_change"
-          ],
-          "v2rayng_url": null,
-          "connection_info_url": null
-        },
-        {
-          "id": "pvl_16447ac36c0745f0db4e1124",
-          "country_code": "KR",
-          "country_name": "South Korea",
-          "city": null,
-          "protocol": "openvpn",
-          "transport": "tcp",
-          "port": 1381,
-          "speed_mbps": 1.12,
-          "latency_ms": 214,
-          "uptime_percent_7d": null,
-          "technical_quality_score": 45,
-          "score_label": "Weak",
-          "last_checked_at": "2026-12-27T07:39:35Z",
-          "first_seen_at": "2026-05-18T03:08:47Z",
-          "freshness_status": "recent",
-          "source_name": "VPNGate",
-          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_16447ac36c0745f0db4e1124",
-          "config_download_url": null,
-          "risk_flags": [
-            "third_party_server",
-            "privacy_not_assessed",
-            "state_may_change"
-          ],
-          "v2rayng_url": null,
-          "connection_info_url": null
-        },
-        {
-          "id": "pvl_2043c81348b58634ff472ef9",
-          "country_code": "GB",
-          "country_name": "UK",
-          "city": null,
-          "protocol": "openvpn",
-          "transport": "tcp",
-          "port": 1287,
-          "speed_mbps": 5.16,
-          "latency_ms": 124,
-          "uptime_percent_7d": null,
-          "technical_quality_score": 45,
-          "score_label": "Weak",
-          "last_checked_at": "2026-12-27T04:42:37Z",
-          "first_seen_at": "2026-08-12T17:34:56Z",
+          "last_checked_at": "2026-12-28T08:22:53Z",
+          "first_seen_at": "2026-07-21T04:49:58Z",
           "freshness_status": "recent",
           "source_name": "AutoOVPN",
-          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_2043c81348b58634ff472ef9",
-          "config_download_url": null,
-          "risk_flags": [
-            "third_party_server",
-            "privacy_not_assessed",
-            "state_may_change"
-          ],
-          "v2rayng_url": null,
-          "connection_info_url": null
-        },
-        {
-          "id": "pvl_b688078de93e392246242d6e",
-          "country_code": "KR",
-          "country_name": "South Korea",
-          "city": null,
-          "protocol": "openvpn",
-          "transport": "tcp",
-          "port": 1681,
-          "speed_mbps": 0.83,
-          "latency_ms": 228,
-          "uptime_percent_7d": null,
-          "technical_quality_score": 45,
-          "score_label": "Weak",
-          "last_checked_at": "2026-12-27T07:59:29Z",
-          "first_seen_at": "2026-08-25T04:35:52Z",
-          "freshness_status": "recent",
-          "source_name": "AutoOVPN",
-          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_b688078de93e392246242d6e",
+          "server_page_url": "https://publicvpnlist.com/api/v1/servers/pvl_33a5dc0d5fde762698f85180",
           "config_download_url": null,
           "risk_flags": [
             "third_party_server",
@@ -1206,15 +1186,15 @@
       ],
       "meta": {
         "schema_version": "1.1",
-        "dataset_version": "20261228T022641Z-238959e5e7d7",
-        "snapshot_id": "84fe0e22096fd3cf",
-        "generated_at": "2026-12-28T02:26:41Z",
-        "expires_at": "2026-12-28T02:41:41Z",
-        "protocol_dataset_version": "20261228T022955Z-89132e6e8211",
-        "total": 683,
+        "dataset_version": "20261228T103151Z-5f4498ec6a4e",
+        "snapshot_id": "5970c851fa8e88b2",
+        "generated_at": "2026-12-28T10:31:51Z",
+        "expires_at": "2026-12-28T10:46:51Z",
+        "protocol_dataset_version": "20261228T103951Z-5f8cb6ee6c75",
+        "total": 647,
         "page": 1,
         "per_page": 20,
-        "pages": 35
+        "pages": 33
       },
       "links": {
         "self": "https://publicvpnlist.com/api/v1/servers?fields=id%2Ccountry_code%2Ccountry_name%2Ccity%2Cexit_ip%2Cprotocol%2Ctransport%2Cport%2Cspeed_mbps%2Clatency_ms%2Ctechnical_quality_score%2Cscore_label%2Clast_checked_at%2Cfirst_seen_at%2Cfreshness_status%2Cuptime_percent_7d%2Csource_name%2Crisk_flags%2Cv2rayng_url%2Cconnection_info_url%2Cconfig_download_url%2Cserver_page_url&fresh_within=259200&order=desc&page=1&per_page=20&protocol=openvpn&sort=score&status=online",
@@ -1227,8 +1207,37 @@
         "hit": false,
         "revalidated": false,
         "stale": false,
-        "fetched_at": 1798425234,
-        "etag": "W/\"55d9e006731cc94807ca31909d7e42472080a82f751a21d0a416bbbb36286321\""
+        "fetched_at": 1798454424,
+        "etag": "W/\"4f3d44da8b57fd32deda11d7d8ff66015c8c6d9b4961872524f25d8a5f4bd036\""
+      }
+    },
+    "hysteria2": {
+      "data": [],
+      "meta": {
+        "schema_version": "1.0.0",
+        "dataset_version": "20261228T103951Z-5f8cb6ee6c75",
+        "snapshot_id": "protocol-20261228T103951Z-5f8cb6ee6c75",
+        "generated_at": "2026-12-28T10:39:51Z",
+        "expires_at": "2026-12-28T10:54:51Z",
+        "protocol_dataset_version": "20261228T103951Z-5f8cb6ee6c75",
+        "total": 0,
+        "page": 1,
+        "per_page": 20,
+        "pages": 0
+      },
+      "links": {
+        "self": "https://publicvpnlist.com/api/v1/servers?fields=id%2Ccountry_code%2Ccountry_name%2Ccity%2Cexit_ip%2Cprotocol%2Ctransport%2Cport%2Cspeed_mbps%2Clatency_ms%2Ctechnical_quality_score%2Cscore_label%2Clast_checked_at%2Cfirst_seen_at%2Cfreshness_status%2Cuptime_percent_7d%2Csource_name%2Crisk_flags%2Cv2rayng_url%2Cconnection_info_url%2Cconfig_download_url%2Cserver_page_url&fresh_within=259200&order=desc&page=1&per_page=20&protocol=hysteria2&sort=last_checked&status=online",
+        "next": null,
+        "prev": null,
+        "documentation": "https://publicvpnlist.com/api/"
+      },
+      "_cache": {
+        "key": "servers_v2?protocol=hysteria2&status=online&fresh_within=259200&sort=last_checked&order=desc&page=1&per_page=20&fields=id,country_code,country_name,city,exit_ip,protocol,transport,port,speed_mbps,latency_ms,technical_quality_score,score_label,last_checked_at,first_seen_at,freshness_status,uptime_percent_7d,source_name,risk_flags,v2rayng_url,connection_info_url,config_download_url,server_page_url",
+        "hit": false,
+        "revalidated": false,
+        "stale": false,
+        "fetched_at": 1798454424,
+        "etag": "\"2c814c35823626e19ad7b16ffc819d3126b139e06bb44b64af50cbebb5da750a\""
       }
     }
   }
